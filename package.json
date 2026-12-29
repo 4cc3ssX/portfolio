@@ -38,6 +38,7 @@
     "recma-mdx-html-override": "^1.1.7",
     "rehype-pretty-code": "^0.14.6",
     "remark-gfm": "^4.0.1",
+    "resend": "^6.51.2",
     "server-only": "^0.0.1",
     "sharp": "^0.35.6",
     "shiki": "^4",

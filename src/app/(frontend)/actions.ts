@@ -1,5 +1,6 @@
 "use server";
 
+import { Resend } from "resend";
 import { check, read } from "@/lib/contact";
 
 /** Emails a contact form message to the site owner. True once Resend accepts it. */
@@ -17,23 +18,14 @@ export async function sendMessage(form: FormData): Promise<boolean> {
     return false;
   }
 
-  try {
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from: "ryamjs.dev <contact@ryamjs.dev>",
-        to,
-        reply_to: message.email,
-        subject: `${message.topic}: message from ${message.name}`,
-        text: `${message.text}\n\n${message.name} <${message.email}>`,
-      }),
-      signal: AbortSignal.timeout(10_000),
-    });
-    if (!response.ok) console.error("Contact form: Resend answered", response.status);
-    return response.ok;
-  } catch (error) {
-    console.error("Contact form: could not reach Resend", error);
-    return false;
-  }
+  // Network failures come back as `error` too; the client does not throw.
+  const { error } = await new Resend(key).emails.send({
+    from: "ryamjs.dev <hello@ryamjs.dev>",
+    to,
+    replyTo: message.email,
+    subject: `${message.topic}: message from ${message.name}`,
+    text: `${message.text}\n\n${message.name} <${message.email}>`,
+  });
+  if (error) console.error("Contact form: Resend refused the message", error);
+  return !error;
 }
