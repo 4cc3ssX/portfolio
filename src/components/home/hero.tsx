@@ -9,7 +9,7 @@ export function Hero() {
       <div className="flex flex-col items-start gap-7">
         <p className="gl flex min-h-[42px] items-center gap-2.5 rounded-[21px] pr-[18px] pl-[15px] text-base font-semibold">
           <span aria-hidden="true" className="size-3 rounded-full bg-ink" />
-          {site.hero.status}
+          {site.hero.eyebrow}
         </p>
         <h1 className="text-[clamp(46px,5.9vw,88px)] leading-[1.02] font-semibold tracking-[-0.045em] text-balance">
           {site.hero.heading}
@@ -17,10 +17,10 @@ export function Hero() {
         <p className="max-w-[27em] text-[21px] text-pretty">{site.hero.body}</p>
         <div className="flex flex-wrap gap-2.5">
           <a className="btn dark big" href="#projects">
-            See projects
+            {site.hero.workLabel}
           </a>
           <a className="btn ghost big" href={site.resumeUrl}>
-            Download resume
+            {site.hero.resumeLabel}
           </a>
         </div>
       </div>
@@ -31,7 +31,7 @@ export function Hero() {
           aria-hidden="true"
           className="block h-auto w-full overflow-visible"
         >
-          <Tube d={MARK} width={16} />
+          <Tube d={MARK} width={16} rim={0.55} viewBox="13 1 93 112" />
         </svg>
         <div className="gl absolute right-0 bottom-[-13%] w-[min(330px,72%)] rounded-[32px] px-7 pt-6 pb-[26px]">
           <h2 className="text-base leading-[1.4] font-medium">Working on now</h2>

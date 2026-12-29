@@ -9,6 +9,9 @@ import { SiteHeader } from "@/components/site-header";
 import { Stage } from "@/components/stage";
 import site from "@/content/site.json";
 
+/** Runs in <head>, so the first paint already has the right colours. */
+const THEME_SCRIPT = `(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()`;
+
 const onest = Onest({ subsets: ["latin"], variable: "--font-onest" });
 const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
@@ -25,11 +28,25 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
 };
 
-export const viewport: Viewport = { themeColor: "#DDE2E5" };
+// ponytail: follows the system, not the header's switch, which would need a script.
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#E0E0E4" },
+    { media: "(prefers-color-scheme: dark)", color: "#141219" },
+  ],
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${onest.variable} ${jetbrains.variable}`}>
+    // The script sets data-theme before React sees the element.
+    <html
+      lang="en"
+      className={`${onest.variable} ${jetbrains.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
         <Stage />
         <SiteHeader />

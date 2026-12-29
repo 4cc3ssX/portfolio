@@ -7,19 +7,19 @@ import remarkGfm from "remark-gfm";
 import { buildHeadingId, getTextContent } from "@/lib/headings";
 import { CodeFigure } from "./code-figure";
 
-const BLUE = { foreground: "#A9CBE0" };
+const STRAW = { foreground: "#EBCB92" };
 const WHITE = { foreground: "#FFFFFF" };
 
 // `tokenColors` is the key rehype-pretty-code looks for, though its types omit it.
 const theme = {
   name: "glass",
   type: "dark",
-  colors: { "editor.foreground": "#E1E7EA", "editor.background": "#14191C" },
+  colors: { "editor.foreground": "#E6E1EC", "editor.background": "#1C1726" },
   tokenColors: [
-    { scope: ["string", "support.type.property-name"], settings: BLUE },
+    { scope: ["string", "support.type.property-name"], settings: STRAW },
     { scope: ["keyword", "storage"], settings: WHITE },
-    { scope: ["keyword.operator"], settings: { foreground: "#E1E7EA" } },
-    { scope: ["comment"], settings: { foreground: "#9FACB4" } },
+    { scope: ["keyword.operator"], settings: { foreground: "#E6E1EC" } },
+    { scope: ["comment"], settings: { foreground: "#A89FB5" } },
   ],
 } as unknown as Options["theme"];
 

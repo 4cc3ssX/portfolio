@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { MDXContent } from "@/components/blog/mdx-content";
 import { Reader } from "@/components/blog/reader";
 import { RefreshRouteOnSave } from "@/components/blog/refresh-route-on-save";
-import { Cover, coverFor } from "@/components/cover";
+import { Cover, COVER_BOX, coverFor } from "@/components/cover";
 import { JsonLd } from "@/components/json-ld";
 import { Mark } from "@/components/logo";
 import { SiteFooter } from "@/components/site-footer";
@@ -70,6 +70,7 @@ export default async function ArticlePage({ params }: Props) {
     : [];
 
   const cover = coverFor(slug);
+  const wideBox = cover.wideViewBox ?? COVER_BOX;
   const author = {
     "@type": "Person",
     "@id": `${site.url}/#person`,
@@ -108,7 +109,7 @@ export default async function ArticlePage({ params }: Props) {
               {post.title}
             </h1>
             <div className="mt-[30px] flex items-center gap-3.5">
-              <span className="flex size-12 flex-none items-center justify-center rounded-full bg-[#14191C] text-white">
+              <span className="flex size-12 flex-none items-center justify-center rounded-full bg-fill text-onfill">
                 <Mark />
               </span>
               <p className="leading-[1.35]">
@@ -122,13 +123,13 @@ export default async function ArticlePage({ params }: Props) {
           <div className="wrap pt-[54px]">
             <svg
               data-stage="turn"
-              viewBox={cover.wideViewBox ?? "0 0 640 400"}
+              viewBox={wideBox}
               role="img"
               aria-label={cover.label}
               className="block h-auto w-full overflow-visible"
             >
               {cover.tubes.map((tube) => (
-                <Tube key={tube.d} {...tube} />
+                <Tube key={tube.d} {...tube} viewBox={wideBox} />
               ))}
             </svg>
           </div>

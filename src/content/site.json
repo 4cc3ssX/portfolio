@@ -2,10 +2,12 @@
   "name": "Ryam",
   "fullName": "Hein Myat Thu",
   "jobTitle": "Software Engineer",
+  "location": "Bangkok, Thailand",
   "url": "https://ryamjs.dev",
-  "title": "Ryam, software engineer in Bangkok",
-  "description": "Ryam is a software engineer in Bangkok who builds pixel-perfect mobile and web apps, and the event-driven systems behind them.",
+  "title": "Ryam - Software Engineer",
+  "description": "I build pixel-perfect and performant Mobile and Web Apps.",
   "resumeUrl": "https://drive.google.com/uc?export=download&id=1174pFnWpnGLKZ7eXxHT3wI0UT0BbBX0T",
+  "footer": "Designed & Built by Ryam",
   "socials": [
     { "name": "LinkedIn", "url": "https://www.linkedin.com/in/heinmyatthu" },
     { "name": "GitHub", "url": "https://github.com/4cc3ssX" },
@@ -13,26 +15,33 @@
     { "name": "Bluesky", "url": "https://bsky.app/profile/ryam-dev.bsky.social" }
   ],
   "hero": {
-    "status": "Available for work",
-    "heading": "Software that feels light and holds up",
-    "body": "I’m Ryam, a software engineer in Bangkok. I build pixel-perfect mobile and web apps, and the event-driven systems behind them."
+    "eyebrow": "Ryam · Software Engineer",
+    "heading": "Building software that scales",
+    "body": "I design and ship reliable, scalable systems with a strong focus on clean architecture and long-term maintainability.",
+    "workLabel": "View Work",
+    "resumeLabel": "Resume"
   },
   "about": {
-    "heading": "I work the whole stack, from the interface people touch to the queue nobody sees.",
-    "body": "In more than five years I’ve worked on 15+ projects and 20+ open source contributions. I care about clean architecture, a good developer experience, and systems that are still easy to change years later.",
+    "heading": "Building the future, one line at a time",
+    "body": [
+      "With over 5 years of experience in software development, I specialize in building scalable, event-driven systems using modern technologies. My expertise spans across the full stack, from crafting pixel-perfect UIs to architecting robust backend services.",
+      "I’m particularly passionate about clean architecture, developer experience, and creating systems that not only work but are a joy to maintain and scale. When I’m not coding, you’ll find me contributing to open source or exploring new technologies."
+    ],
     "facts": [
-      { "label": "Focus", "value": "Full stack, event-driven" },
-      { "label": "Experience", "value": "5+ years" },
       { "label": "Based in", "value": "Bangkok, Thailand" },
-      { "label": "Runs on", "value": "Coffee and curiosity" }
+      { "label": "Experience", "value": "5+ Years" },
+      { "label": "Focus", "value": "Full Stack" },
+      { "label": "Fuel", "value": "Coffee & Curiosity" },
+      { "label": "Projects", "value": "15+" },
+      { "label": "Open Source", "value": "20+" }
     ]
   },
   "writing": {
-    "home": "A four-part series on REST APIs that other people can stand to use. Start at the top.",
+    "home": "A four-part guide to building REST APIs that aren’t a dumpster fire.",
     "index": "Notes and tutorials on building software: what worked, what broke, and what I’d do differently."
   },
   "contact": {
     "heading": "Let’s work together",
-    "body": "I’m open to new roles, projects and ideas. A rough thought is enough to start, and saying hello is fine too."
+    "body": "Have a project in mind or just want to chat? I’m always open to discussing new opportunities and ideas."
   }
 }

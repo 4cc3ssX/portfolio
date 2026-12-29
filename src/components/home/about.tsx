@@ -11,7 +11,11 @@ export function About() {
         <h2 className="text-[clamp(34px,3.9vw,56px)] leading-[1.1] font-semibold tracking-[-0.04em] text-pretty">
           {heading}
         </h2>
-        <p className="max-w-[34em] text-xl leading-normal text-pretty">{body}</p>
+        {body.map((text) => (
+          <p key={text} className="max-w-[34em] text-xl leading-normal text-pretty">
+            {text}
+          </p>
+        ))}
       </div>
       <dl>
         {facts.map(({ label, value }) => (

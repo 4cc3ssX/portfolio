@@ -12,5 +12,6 @@ export default function Image() {
     note: `${site.name}, ${site.jobTitle.toLowerCase()} in Bangkok`,
     tubes: [{ d: MARK, width: 16 }],
     viewBox: "-139 -4 251.4 132",
+    box: "13 1 93 112",
   });
 }

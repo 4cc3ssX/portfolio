@@ -34,11 +34,11 @@ export function ContactForm() {
     return (
       <div role="status" className="flex flex-col items-start gap-[18px]">
         <svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true">
-          <circle cx="36" cy="36" r="36" fill="#14191C" />
+          <circle cx="36" cy="36" r="36" className="fill-fill" />
           <path
             d="M22 37L32 47L51 27"
             fill="none"
-            stroke="#FFFFFF"
+            className="stroke-onfill"
             strokeWidth="6"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -95,7 +95,7 @@ export function ContactForm() {
                 name="topic"
                 value={topic}
                 defaultChecked={message.topic === topic}
-                className="size-[18px] accent-[#14191C]"
+                className="size-[18px] accent-fill"
               />
               {topic}
             </label>
