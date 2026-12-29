@@ -6,14 +6,14 @@ interface TubeProps {
   /** Stroke width in viewBox units. Every layer scales from it. */
   width: number;
   rim?: number;
-  /** The drawing the heat colours spread over. Without it they repeat down the page. */
+  /** The drawing the colours spread over. Without it they repeat down the page. */
   viewBox?: string;
 }
 
 const RIBBON = { x1: 1500, y1: 0, x2: 900, y2: 1250, spreadMethod: "reflect" } as const;
 
 /**
- * A heated titanium tube along an SVG path. Render inside an <svg>.
+ * A glossy tube along an SVG path. Render inside an <svg>.
  *
  * On an <svg data-stage> this is what the server sends and what stays without
  * WebGPU or WebGL; stage-scene.ts reads `data-tube` and the gradient to build

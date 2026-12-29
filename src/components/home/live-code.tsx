@@ -39,13 +39,13 @@ export function LiveCode() {
           </span>
         ))}
       </div>
-      <div aria-hidden="true" className="h-2 overflow-hidden rounded bg-white/20">
-        <div className="h-2 rounded bg-bub" style={{ width: `${(left / 30) * 100}%` }} />
+      <div aria-hidden="true" className="h-2 overflow-hidden rounded bg-line">
+        <div className="h-2 rounded bg-fill" style={{ width: `${(left / 30) * 100}%` }} />
       </div>
-      <div className="flex flex-wrap justify-between gap-x-6 gap-y-1 text-base text-deepsub">
+      <div className="flex flex-wrap justify-between gap-x-6 gap-y-1 text-base text-sub">
         <p className="max-w-[25em] text-pretty">
           Add the key{" "}
-          <span className="font-semibold whitespace-nowrap text-white">
+          <span className="font-semibold whitespace-nowrap text-ink">
             {SECRET.match(/.{4}/g)?.join(" ")}
           </span>{" "}
           to any authenticator app. It will show these same six digits.
@@ -59,7 +59,7 @@ export function LiveCode() {
 export function CopyInstall({ command }: { command: string }) {
   const [copied, copy] = useCopy();
   return (
-    <button type="button" className="btn bg-bub text-onbub!" onClick={() => copy(command)}>
+    <button type="button" className="btn dark" onClick={() => copy(command)}>
       {copied ? "Copied" : "Copy install command"}
     </button>
   );

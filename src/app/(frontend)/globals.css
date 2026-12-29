@@ -14,101 +14,94 @@
   --color-card: var(--card);
   --color-fill: var(--fill);
   --color-onfill: var(--onfill);
-  --color-bub: var(--bub);
-  --color-onbub: var(--onbub);
-  --color-deepsub: var(--deepsub);
   /* The design has one phone layout, at 900px and below. */
   --breakpoint-desk: 901px;
 }
 
-/* Titanium. The values and names are the design file's; a0-a3 and b0-b3 are the
-   heat colours of the tubes, which stage-scene.ts reads too. */
+/* Cobalt. The values and names are the design file's; a0-a3 and b0-b3 run along
+   the tubes, which stage-scene.ts reads too. */
 :root {
   color-scheme: light;
-  --bg: #e0e0e4;
-  --ink: #1b1822;
-  --sub: #3e3a49;
-  --edge: #75707f;
-  --line: rgba(27, 24, 34, 0.18);
-  --fill: #43295f;
+  --bg: #dae1ee;
+  --ink: #0e1638;
+  --sub: #323b5e;
+  --edge: #67729a;
+  --line: rgba(14, 22, 56, 0.18);
+  --fill: #1c39c4;
   --onfill: #ffffff;
-  --fillh: #5b3a7e;
-  --deep: rgba(33, 22, 48, 0.92);
-  --deepsub: #e0d8ea;
-  --t0: #1e1230;
-  --t1: #6a3b78;
-  --t2: #b083b6;
-  --hl2: #f2dcc0;
-  --o2: #bdbac6;
-  --hov: #f2f1f5;
-  --off: #e8e7ec;
-  --offt: #615c6c;
-  --route: #43295f;
-  --sheet: rgba(251, 250, 253, 0.88);
-  --tint: rgba(27, 24, 34, 0.07);
-  --cover: #cdcad6;
-  --code: #1c1726;
+  --fillh: #142b9c;
+  --t0: #08156b;
+  --t1: #1b3fdb;
+  --t2: #5e83ff;
+  --hl2: #b9caff;
+  --o2: #b3bfdc;
+  --hov: #edf1fb;
+  --off: #e4e9f4;
+  --offt: #565f82;
+  --route: #1c39c4;
+  --sheet: rgba(250, 251, 255, 0.88);
+  --tint: rgba(14, 22, 56, 0.07);
+  --cover: #c3cde6;
+  --code: #0f1738;
   --inv: #fff;
-  --wire: #5e566c;
-  --land: #e6e4eb;
+  --wire: #56618a;
+  --land: #e2e8f4;
   --road: #fff;
-  --water: #c6c6d4;
+  --water: #b9c7e6;
   --glass: rgba(248, 249, 251, 0.7);
   --gledge: rgba(255, 255, 255, 0.9);
   --glhi: #ffffff;
-  --in1: rgba(30, 22, 44, 0.26);
-  --sh1: rgba(30, 22, 44, 0.5);
+  --in1: rgba(14, 26, 86, 0.26);
+  --sh1: rgba(14, 26, 86, 0.5);
   --soft: rgba(255, 255, 255, 0.8);
   --field: #ffffff;
   --card: #ffffff;
   --shine: #ffffff;
   --bub: #ffffff;
-  --onbub: #1b1822;
+  --onbub: #0e1638;
   --o1: #ffffff;
-  --a0: #a8742b;
-  --b0: #e2b768;
-  --a1: #8a3f58;
-  --b1: #c97f8c;
-  --a2: #4b2f86;
-  --b2: #8c74cc;
-  --a3: #1f5ca8;
-  --b3: #69a9e6;
-  --r0: #b083b6;
-  --r1: #6a3b78;
-  --r2: #1e1230;
+  --a0: #1b3fdb;
+  --b0: #5e83ff;
+  --a1: #1b3fdb;
+  --b1: #5e83ff;
+  --a2: #1b3fdb;
+  --b2: #5e83ff;
+  --a3: #1b3fdb;
+  --b3: #5e83ff;
+  --r0: #5e83ff;
+  --r1: #1b3fdb;
+  --r2: #08156b;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #141219;
-  --ink: #f6f3f8;
-  --sub: #c3bccc;
-  --edge: #857e92;
-  --line: rgba(232, 222, 244, 0.17);
-  --fill: #ebcb92;
-  --onfill: #2a1c08;
-  --fillh: #f6dfb6;
-  --deep: rgba(62, 40, 90, 0.82);
-  --deepsub: #e0d8ea;
-  --t0: #3a2350;
-  --t1: #8a5596;
-  --t2: #d3a6d0;
-  --hl2: #ffe9cb;
-  --o2: #555062;
-  --card: #27232f;
+  --bg: #0b1026;
+  --ink: #f0f3ff;
+  --sub: #b7c1e6;
+  --edge: #7280b8;
+  --line: rgba(196, 208, 255, 0.18);
+  --fill: #b4c4ff;
+  --onfill: #0b1340;
+  --fillh: #d6dfff;
+  --t0: #1a2fa8;
+  --t1: #3f66ff;
+  --t2: #94acff;
+  --hl2: #dce4ff;
+  --o2: #3d4a80;
+  --card: #1c2445;
   --off: rgba(255, 255, 255, 0.03);
-  --offt: #a09aac;
-  --route: #ebcb92;
-  --sheet: rgba(31, 28, 38, 0.9);
+  --offt: #909cc8;
+  --route: #b4c4ff;
+  --sheet: rgba(20, 27, 56, 0.9);
   --tint: rgba(255, 255, 255, 0.08);
-  --cover: #1d1926;
-  --code: #0d0b12;
-  --inv: #141219;
-  --wire: #8e869c;
-  --land: #2b2734;
-  --road: #443e50;
-  --water: #1d2434;
-  --glass: rgba(39, 35, 47, 0.66);
+  --cover: #141b3a;
+  --code: #070b1c;
+  --inv: #0b1026;
+  --wire: #7e8bbe;
+  --land: #1d2648;
+  --road: #323d6b;
+  --water: #0f1f55;
+  --glass: rgba(28, 36, 69, 0.66);
   --gledge: rgba(255, 255, 255, 0.17);
   --glhi: rgba(255, 255, 255, 0.3);
   --in1: rgba(0, 0, 0, 0.4);
@@ -119,18 +112,18 @@
   --shine: rgba(255, 255, 255, 0.75);
   --bub: #ffffff;
   --onbub: #14191c;
-  --o1: #857e92;
-  --a0: #c98f3c;
-  --b0: #f6d28a;
-  --a1: #b0546f;
-  --b1: #e6a0a8;
-  --a2: #6a4bb4;
-  --b2: #ad98ec;
-  --a3: #2f78cc;
-  --b3: #92c8fa;
+  --o1: #7280b8;
+  --a0: #3f66ff;
+  --b0: #94acff;
+  --a1: #3f66ff;
+  --b1: #94acff;
+  --a2: #3f66ff;
+  --b2: #94acff;
+  --a3: #3f66ff;
+  --b3: #94acff;
   --r0: #ffffff;
-  --r1: #ebcb92;
-  --r2: #d3a6d0;
+  --r1: #b4c4ff;
+  --r2: #94acff;
 }
 
 @layer base {
@@ -186,15 +179,6 @@
       inset 0 1px 0 var(--glhi),
       inset 0 -10px 24px -18px var(--in1),
       0 28px 60px -30px var(--sh1);
-  }
-  .glass-dark {
-    background: var(--deep);
-    backdrop-filter: blur(22px);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.35),
-      0 28px 60px -30px var(--sh1);
-    color: #fff;
   }
   .pane {
     border-radius: 28px;
@@ -449,11 +433,9 @@
     color: var(--onfill);
   }
 
-  /* Booking and chat demos */
+  /* Booking demo */
   .day,
-  .slot,
-  .ask,
-  .agent {
+  .slot {
     border: 1px solid var(--edge);
     background: var(--field);
   }
@@ -474,8 +456,7 @@
     font-variant-numeric: tabular-nums;
   }
   .day:hover,
-  .slot:hover:enabled,
-  .ask:hover {
+  .slot:hover:enabled {
     border-color: var(--fill);
     background: var(--hov);
   }
@@ -486,37 +467,258 @@
     text-decoration: line-through;
     cursor: not-allowed;
   }
-  .ask,
-  .agent {
-    flex: 1;
-    min-height: 80px;
-    padding: 12px 18px;
-    border-radius: 22px;
-    font-size: 17px;
-    line-height: 1.35;
-    text-align: left;
-  }
-  .ask {
-    font-weight: 600;
-  }
-  .agent {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 2px;
-  }
   .day[aria-pressed="true"],
-  .slot[aria-pressed="true"],
-  .ask[aria-pressed="true"],
-  .agent[data-on="true"] {
+  .slot[aria-pressed="true"] {
     background: var(--fill);
     border-color: var(--fill);
     color: var(--onfill);
   }
-  .route {
+  /* Chat diagram: four columns, with the wires drawn between them */
+  .flow {
     display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(90px, 0.7fr) minmax(0, 1fr);
-    padding: 26px 28px;
+    grid-template-columns:
+      minmax(0, 1.25fr) 64px minmax(0, 1fr) 64px minmax(0, 1fr)
+      64px minmax(0, 1fr);
+    padding: 26px 28px 28px;
+    border-radius: 28px;
+    background:
+      radial-gradient(var(--line) 1.3px, transparent 1.3px) 0 0 / 22px 22px,
+      var(--soft);
+  }
+  .step {
+    height: 36px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .nodes {
+    height: 336px;
+    display: grid;
+    grid-auto-rows: minmax(0, 1fr);
+    align-items: center;
+  }
+  .node,
+  .opt {
+    --border: var(--edge);
+    --ring: transparent;
+    --chip: var(--tint);
+    --mark: var(--ink);
+  }
+  .node[aria-pressed="true"],
+  .node[data-on="true"],
+  .opt[data-on="true"] {
+    --border: var(--fill);
+    --ring: var(--fill);
+    --chip: var(--fill);
+    --mark: var(--onfill);
+  }
+  .node {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 84px;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--card);
+    font-size: 16px;
+    line-height: 1.35;
+    text-align: left;
+    box-shadow:
+      0 0 0 1px var(--ring),
+      0 14px 24px -18px var(--sh1);
+  }
+  button.node:hover {
+    --border: var(--fill);
+  }
+  /* Where the wires plug in */
+  .node::before,
+  .node::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    margin-top: -6px;
+    border: 3px solid var(--border);
+    border-radius: 6px;
+    background: var(--card);
+  }
+  .node::before {
+    left: -7px;
+  }
+  .node::after {
+    right: -7px;
+  }
+  .node.first::before,
+  .node[data-step="3"]::after {
+    display: none;
+  }
+  .node.intent {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .opt {
+    min-height: 36px;
+    padding: 7px 14px;
+    border-radius: 12px;
+    background: var(--chip);
+    color: var(--mark);
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .nico {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    background: var(--chip);
+    color: var(--mark);
+  }
+  .nico svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .hint {
+    display: block;
+    margin-top: 2px;
+    font-size: 15px;
+    color: var(--sub);
+  }
+  .link {
+    position: relative;
+    height: 336px;
+    margin-top: 36px;
+  }
+  .link svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .link path {
+    fill: none;
+    stroke: var(--wire);
+    stroke-opacity: 0.6;
+    stroke-width: 2;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .link .trace path {
+    stroke: var(--fill);
+    stroke-opacity: 1;
+    stroke-width: 4;
+  }
+  .link .down,
+  .edge {
+    display: none;
+  }
+  /* Runs along a wire. Only seen while it moves. */
+  .dot {
+    --drop: calc(var(--to) - var(--from));
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    margin: -7px 0 0 -7px;
+    border-radius: 7px;
+    background: var(--fill);
+    box-shadow: 0 0 0 4px var(--card);
+    opacity: 0;
+  }
+  @media (max-width: 1300px) {
+    .nico {
+      display: none;
+    }
+  }
+  @media (max-width: 1100px) {
+    .flow {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 20px 14px;
+    }
+    .nico {
+      display: flex;
+      width: 36px;
+      height: 36px;
+    }
+    .step {
+      display: none;
+    }
+    .nodes {
+      height: auto;
+      gap: 10px;
+    }
+    .nodes.row {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .node {
+      min-height: 72px;
+      padding: 12px 14px;
+    }
+    .row .node {
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      min-height: 96px;
+      padding: 10px 6px;
+      font-size: 15px;
+      text-align: center;
+    }
+    .hint,
+    .dot,
+    .link .across,
+    .node.first::after {
+      display: none;
+    }
+    .node::before,
+    .node::after {
+      left: 50%;
+      right: auto;
+      margin: 0 0 0 -6px;
+    }
+    .node::before {
+      top: -7px;
+    }
+    .node::after {
+      top: auto;
+      bottom: -7px;
+    }
+    .link {
+      height: 84px;
+      margin-top: 0;
+    }
+    .link[data-step="1"] {
+      height: 48px;
+    }
+    .link .down {
+      display: block;
+    }
+    .edge {
+      display: block;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      padding: 4px 14px;
+      border: 1px solid var(--edge);
+      border-radius: 16px;
+      background: var(--card);
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
   }
 
   /* Before and after rods */
@@ -530,33 +732,96 @@
       0 0 0 1px var(--edge);
   }
   .rod.new {
+    width: var(--w);
     background: linear-gradient(var(--r0), var(--r1) 42%, var(--r2));
     box-shadow: inset 0 2px 1px -1px var(--shine);
   }
 
-  /* Voice call transcript */
+  /* A tree of code losing its branches */
+  .trim {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    stroke-width: 1.5;
+  }
+  .trim .w {
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+  .trim .ghost {
+    fill: none;
+    stroke: var(--edge);
+    stroke-dasharray: 4 5;
+    opacity: 0.6;
+  }
+  .trim .ghost .w {
+    stroke-width: 1.5;
+  }
+  .trim .gone {
+    fill: var(--o2);
+    stroke: var(--edge);
+    opacity: 0;
+  }
+  .trim .kept {
+    fill: var(--fill);
+    stroke: var(--fill);
+  }
+  .trim .outw {
+    stroke: var(--fill);
+    stroke-dasharray: 180;
+  }
+  .trim .outb {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+  }
+  .caption {
+    display: grid;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .caption > * {
+    grid-area: 1 / 1;
+  }
+  .caption > :not(:last-child) {
+    opacity: 0;
+  }
+
+  /* Voice call: the recording and the transcript */
+  .wave {
+    stroke: var(--ink);
+  }
+  .wave,
+  .wave path {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+  }
   .say {
     max-width: 84%;
     padding: 11px 18px;
     border-radius: 22px;
     align-self: flex-start;
     border-bottom-left-radius: 6px;
-    background: rgba(255, 255, 255, 0.12);
+    background: var(--tint);
+    transform-origin: 0 100%;
   }
   .say[data-who="agent"] {
     align-self: flex-end;
     border-radius: 22px 22px 6px 22px;
     background: var(--bub);
     color: var(--onbub);
+    box-shadow: 0 0 0 1px var(--line);
+    transform-origin: 100% 100%;
   }
   .say[data-who="tool"] {
     align-self: center;
     padding: 5px 16px;
     border-radius: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.34);
+    border: 1px solid var(--edge);
     background: none;
     font-size: 15px;
-    color: var(--deepsub);
+    color: var(--sub);
+    transform-origin: 50% 50%;
   }
 
   /* One-time code */
@@ -567,9 +832,9 @@
     justify-content: center;
     height: clamp(72px, 9.6vw, 136px);
     border-radius: clamp(14px, 1.8vw, 26px);
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    background: var(--soft);
+    border: 1px solid var(--line);
+    box-shadow: inset 0 1px 0 var(--glhi);
     font-size: clamp(38px, 5.4vw, 78px);
     line-height: 1;
     font-weight: 600;
@@ -692,8 +957,8 @@
     .rib-experience {
       top: 160px;
       /* How far down the 3D tube grows, to match the clipped drawing. */
-      --grow: 0.43;
-      clip-path: inset(-100px -2000px 2460px -2000px);
+      --grow: 0.41;
+      clip-path: inset(-100px -2000px 2760px -2000px);
     }
     .rib-projects {
       top: 200px;
@@ -728,16 +993,6 @@
     }
     .sg {
       padding: 0 15px;
-    }
-    .route {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 22px;
-      padding: 20px;
-    }
-    .ask,
-    .agent {
-      flex: none;
-      min-height: 64px;
     }
     .parts {
       padding: 10px 14px;
@@ -977,7 +1232,7 @@
     margin-bottom: 1.6em;
     border-radius: 26px;
     background: var(--code);
-    color: #e6e1ec;
+    color: #e3e8fa;
     overflow: hidden;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
   }
@@ -985,7 +1240,7 @@
     padding: 19px 100px 4px 26px;
     font-size: 15px;
     line-height: 1.4;
-    color: #c9c1d3;
+    color: #bac4e6;
   }
   .code button {
     position: absolute;
@@ -1131,11 +1386,6 @@
       animation-timeline: view();
       animation-range: cover 5% cover 35%;
     }
-    dd .rod.new {
-      animation: shrink ease-in-out both;
-      animation-timeline: view();
-      animation-range: cover 12% cover 45%;
-    }
     .cover path {
       stroke-dasharray: 1;
       animation: draw linear both;
@@ -1159,13 +1409,635 @@
     transform: scaleX(0);
   }
 }
-@keyframes shrink {
-  from {
-    width: 100%;
-  }
-}
 @keyframes draw {
   from {
     stroke-dashoffset: 1;
+  }
+}
+
+/*
+ * Loops in the Wholix demos. Without motion, each shows its finished state.
+ * The minifier drops an `animation` shorthand that has no name, hence the longhands.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .nico,
+  .opt {
+    transition:
+      background-color 0.25s,
+      color 0.25s;
+  }
+
+  /* The route through the chat diagram, one column after another */
+  .flow :is(.trace, .dot) {
+    animation-duration: 0.6s;
+    animation-timing-function: linear;
+    animation-fill-mode: backwards;
+  }
+  .flow .trace {
+    animation-name: wire-across;
+  }
+  .flow .trace.down {
+    animation-name: wire-down;
+  }
+  .flow .dot {
+    animation-name: travel;
+  }
+  .flow [data-on="true"] {
+    animation: light 0.1s linear backwards;
+  }
+  .flow .intent {
+    animation-delay: 0.55s;
+  }
+  .flow .opt {
+    animation-delay: 0.75s;
+  }
+  .link[data-step="2"] > * {
+    animation-delay: 0.95s;
+  }
+  .flow .node[data-step="2"] {
+    animation-delay: 1.5s;
+  }
+  .link[data-step="3"] > * {
+    animation-delay: 1.8s;
+  }
+  .flow .node[data-step="3"] {
+    animation-delay: 2.35s;
+  }
+
+  /* The bars stay in step with the tree */
+  .trim :is(.gone, .kept, .outw, .outb),
+  .caption > *,
+  dd .rod.new {
+    animation-duration: 14s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+  .trim .g1 {
+    animation-name: trim-1;
+  }
+  .trim .g2 {
+    animation-name: trim-2;
+  }
+  .trim .g3 {
+    animation-name: trim-3;
+  }
+  .trim .g4 {
+    animation-name: trim-4;
+  }
+  .trim .kept {
+    animation-name: trim-kept;
+  }
+  .trim .outw {
+    animation-name: trim-wire;
+  }
+  .trim .outb {
+    animation-name: trim-app;
+  }
+  dd .rod.new {
+    animation-name: trim-bar;
+  }
+  .caption > :nth-child(1) {
+    animation-name: caption-1;
+  }
+  .caption > :nth-child(2) {
+    animation-name: caption-2;
+  }
+  .caption > :nth-child(3) {
+    animation-name: caption-3;
+  }
+
+  /* The call: the wave is loud while someone speaks */
+  .wave {
+    animation: speak 15s ease-in-out infinite;
+  }
+  .wave path {
+    animation: hum 1.1s ease-in-out infinite;
+  }
+  .wave path:nth-child(2) {
+    animation-duration: 0.92s;
+    animation-delay: -0.35s;
+  }
+  .wave path:nth-child(3) {
+    animation-duration: 1.3s;
+    animation-delay: -0.7s;
+  }
+  .wave path:nth-child(4) {
+    animation-duration: 1.02s;
+    animation-delay: -0.15s;
+  }
+  .wave path:nth-child(5) {
+    animation-duration: 1.42s;
+    animation-delay: -0.9s;
+  }
+  .wave path:nth-child(6) {
+    animation-duration: 0.98s;
+    animation-delay: -0.55s;
+  }
+  .call > li {
+    animation: call-1 15s ease-out infinite;
+  }
+  .call > :nth-child(2) {
+    animation-name: call-2;
+  }
+  .call > :nth-child(3) {
+    animation-name: call-3;
+  }
+  .call > :nth-child(4) {
+    animation-name: call-4;
+  }
+  .call > :nth-child(5) {
+    animation-name: call-5;
+  }
+}
+
+@keyframes light {
+  from {
+    --border: var(--edge);
+    --ring: transparent;
+    --chip: var(--tint);
+    --mark: var(--ink);
+  }
+}
+/* Follows the curve of a wire, whose ends are flat and middle is steep. */
+@keyframes travel {
+  0% {
+    left: 0;
+    top: var(--from);
+    opacity: 0;
+  }
+  10% {
+    left: 14.8%;
+    top: calc(var(--from) + var(--drop) * 0.034);
+    opacity: 1;
+  }
+  20% {
+    left: 23.36%;
+    top: calc(var(--from) + var(--drop) * 0.093);
+  }
+  30% {
+    left: 29.52%;
+    top: calc(var(--from) + var(--drop) * 0.155);
+  }
+  40% {
+    left: 37.12%;
+    top: calc(var(--from) + var(--drop) * 0.261);
+  }
+  50% {
+    left: 50%;
+    top: calc(var(--from) + var(--drop) * 0.5);
+  }
+  60% {
+    left: 62.88%;
+    top: calc(var(--from) + var(--drop) * 0.739);
+  }
+  70% {
+    left: 70.48%;
+    top: calc(var(--from) + var(--drop) * 0.845);
+  }
+  80% {
+    left: 76.64%;
+    top: calc(var(--from) + var(--drop) * 0.907);
+  }
+  90% {
+    left: 85.2%;
+    top: calc(var(--from) + var(--drop) * 0.966);
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    top: var(--to);
+    opacity: 0;
+  }
+}
+@keyframes wire-across {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  10% {
+    clip-path: inset(0 85.2% 0 0);
+  }
+  20% {
+    clip-path: inset(0 76.64% 0 0);
+  }
+  30% {
+    clip-path: inset(0 70.48% 0 0);
+  }
+  40% {
+    clip-path: inset(0 62.88% 0 0);
+  }
+  50% {
+    clip-path: inset(0 50% 0 0);
+  }
+  60% {
+    clip-path: inset(0 37.12% 0 0);
+  }
+  70% {
+    clip-path: inset(0 29.52% 0 0);
+  }
+  80% {
+    clip-path: inset(0 23.36% 0 0);
+  }
+  90% {
+    clip-path: inset(0 14.8% 0 0);
+  }
+  100% {
+    clip-path: inset(0 0% 0 0);
+  }
+}
+@keyframes wire-down {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes trim-1 {
+  0%,
+  9%,
+  98%,
+  100% {
+    opacity: 1;
+    transform: none;
+    fill: var(--o2);
+    stroke: var(--edge);
+  }
+  11%,
+  14% {
+    opacity: 1;
+    transform: none;
+    fill: var(--card);
+    stroke: var(--ink);
+  }
+  18%,
+  93% {
+    opacity: 0;
+    transform: translateY(18px);
+    fill: var(--card);
+    stroke: var(--ink);
+  }
+  94% {
+    opacity: 0;
+    transform: none;
+    fill: var(--o2);
+    stroke: var(--edge);
+  }
+}
+@keyframes trim-2 {
+  0%,
+  19%,
+  98%,
+  100% {
+    opacity: 1;
+    transform: none;
+    fill: var(--o2);
+    stroke: var(--edge);
+  }
+  21%,
+  24% {
+    opacity: 1;
+    transform: none;
+    fill: var(--card);
+    stroke: var(--ink);
+  }
+  28%,
+  93% {
+    opacity: 0;
+    transform: translateY(18px);
+    fill: var(--card);
+    stroke: var(--ink);
+  }
+  94% {
+    opacity: 0;
+    transform: none;
+    fill: var(--o2);
+    stroke: var(--edge);
+  }
+}
+@keyframes trim-3 {
+  0%,
+  29%,
+  98%,
+  100% {
+    opacity: 1;
+    transform: none;
+    fill: var(--o2);
+    stroke: var(--edge);
+  }
+  31%,
+  34% {
+    opacity: 1;
+    transform: none;
+    fill: var(--card);
+    stroke: var(--ink);
+  }
+  38%,
+  93% {
+    opacity: 0;
+    transform: translateY(18px);
+    fill: var(--card);
+    stroke: var(--ink);
+  }
+  94% {
+    opacity: 0;
+    transform: none;
+    fill: var(--o2);
+    stroke: var(--edge);
+  }
+}
+@keyframes trim-4 {
+  0%,
+  39%,
+  98%,
+  100% {
+    opacity: 1;
+    transform: none;
+    fill: var(--o2);
+    stroke: var(--edge);
+  }
+  41%,
+  44% {
+    opacity: 1;
+    transform: none;
+    fill: var(--card);
+    stroke: var(--ink);
+  }
+  48%,
+  93% {
+    opacity: 0;
+    transform: translateY(18px);
+    fill: var(--card);
+    stroke: var(--ink);
+  }
+  94% {
+    opacity: 0;
+    transform: none;
+    fill: var(--o2);
+    stroke: var(--edge);
+  }
+}
+@keyframes trim-kept {
+  0%,
+  49%,
+  98%,
+  100% {
+    fill: var(--o2);
+    stroke: var(--edge);
+  }
+  54%,
+  93% {
+    fill: var(--fill);
+    stroke: var(--fill);
+  }
+}
+@keyframes trim-wire {
+  0%,
+  53% {
+    opacity: 0;
+    stroke-dashoffset: 180;
+  }
+  54% {
+    opacity: 1;
+    stroke-dashoffset: 180;
+  }
+  62%,
+  92% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  95%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes trim-app {
+  0%,
+  59% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  64% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  67%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  95%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes trim-bar {
+  0%,
+  10%,
+  98%,
+  100% {
+    width: 100%;
+  }
+  50%,
+  93% {
+    width: var(--w);
+  }
+}
+@keyframes caption-1 {
+  0%,
+  8%,
+  98%,
+  100% {
+    opacity: 1;
+  }
+  10%,
+  95% {
+    opacity: 0;
+  }
+}
+@keyframes caption-2 {
+  0%,
+  9%,
+  52%,
+  100% {
+    opacity: 0;
+  }
+  11%,
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes caption-3 {
+  0%,
+  52%,
+  95%,
+  100% {
+    opacity: 0;
+  }
+  54%,
+  93% {
+    opacity: 1;
+  }
+}
+@keyframes hum {
+  0%,
+  100% {
+    transform: scaleY(1.08);
+  }
+  30% {
+    transform: scaleY(0.42);
+  }
+  55% {
+    transform: scaleY(0.86);
+  }
+  78% {
+    transform: scaleY(0.3);
+  }
+}
+@keyframes speak {
+  0%,
+  2%,
+  20%,
+  32%,
+  53%,
+  65%,
+  100% {
+    transform: scaleY(0.18);
+    stroke: var(--edge);
+  }
+  5%,
+  16% {
+    transform: none;
+    stroke: var(--ink);
+  }
+  36%,
+  50% {
+    transform: none;
+    stroke: var(--fill);
+  }
+  56%,
+  61% {
+    transform: scaleY(0.8);
+    stroke: var(--ink);
+  }
+}
+@keyframes call-1 {
+  0%,
+  3% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+  6%,
+  95% {
+    opacity: 1;
+    transform: none;
+  }
+  98%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes call-2 {
+  0%,
+  19% {
+    opacity: 0;
+    transform: scale(0.86);
+    background: var(--fill);
+    border-color: var(--fill);
+    color: var(--onfill);
+  }
+  21%,
+  31% {
+    opacity: 1;
+    transform: none;
+    background: var(--fill);
+    border-color: var(--fill);
+    color: var(--onfill);
+  }
+  34%,
+  95% {
+    opacity: 1;
+    transform: none;
+    background: transparent;
+    border-color: var(--edge);
+    color: var(--sub);
+  }
+  98%,
+  100% {
+    opacity: 0;
+    transform: none;
+    background: transparent;
+    border-color: var(--edge);
+    color: var(--sub);
+  }
+}
+@keyframes call-3 {
+  0%,
+  34% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+  37%,
+  95% {
+    opacity: 1;
+    transform: none;
+  }
+  98%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes call-4 {
+  0%,
+  54% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+  57%,
+  95% {
+    opacity: 1;
+    transform: none;
+  }
+  98%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes call-5 {
+  0%,
+  64% {
+    opacity: 0;
+    transform: scale(0.86);
+    background: var(--fill);
+    border-color: var(--fill);
+    color: var(--onfill);
+  }
+  66%,
+  76% {
+    opacity: 1;
+    transform: none;
+    background: var(--fill);
+    border-color: var(--fill);
+    color: var(--onfill);
+  }
+  79%,
+  95% {
+    opacity: 1;
+    transform: none;
+    background: transparent;
+    border-color: var(--edge);
+    color: var(--sub);
+  }
+  98%,
+  100% {
+    opacity: 0;
+    transform: none;
+    background: transparent;
+    border-color: var(--edge);
+    color: var(--sub);
   }
 }

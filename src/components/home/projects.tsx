@@ -80,16 +80,16 @@ export function Projects() {
           ))}
         </div>
 
-        <article className="glass-dark card reveal mt-10 grid items-start gap-x-[72px] gap-y-10 desk:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] desk:px-14 desk:py-[52px]">
+        <article className="gl card reveal mt-10 grid items-start gap-x-[72px] gap-y-10 desk:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] desk:px-14 desk:py-[52px]">
           <div className="flex flex-col gap-[18px]">
             <h3 className="text-[clamp(28px,2.9vw,40px)] leading-[1.12] font-semibold tracking-[-0.035em] wrap-anywhere">
               {totp.name}
             </h3>
-            <p className="text-pretty text-deepsub">{totp.body}</p>
-            <p className="text-base text-deepsub">{totp.stack}</p>
+            <p className="text-pretty">{totp.body}</p>
+            <p className="text-base text-sub">{totp.stack}</p>
             <div className="flex flex-wrap gap-2 pt-1.5">
               <CopyInstall command={totp.install} />
-              <a className="btn border border-white/55 text-white!" href={totp.url}>
+              <a className="btn ghost" href={totp.url}>
                 View on GitHub
               </a>
             </div>
@@ -99,7 +99,7 @@ export function Projects() {
             <pre
               tabIndex={0}
               aria-label="Usage example"
-              className="overflow-x-auto rounded-3xl bg-white/[.07] px-[26px] py-[22px] font-mono text-sm leading-[1.75] text-deepsub [color-scheme:dark] [scrollbar-width:thin]"
+              className="overflow-x-auto rounded-3xl bg-soft px-[26px] py-[22px] font-mono text-sm leading-[1.75] [scrollbar-width:thin]"
             >
               <code>{totp.usage}</code>
             </pre>

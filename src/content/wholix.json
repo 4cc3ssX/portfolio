@@ -36,7 +36,7 @@
   },
   "chat": {
     "name": "Chat assistant",
-    "body": "I reworked how the assistant inside Wholix decides who should answer. Each question now goes to the agent that knows that part of the CRM, and the agents can use more kinds of CRM tools.",
+    "body": "I reworked how the assistant inside Wholix decides who should answer. It works out what a question is asking, hands it to the agent that knows that part of the CRM, and the agent picks the CRM tools it needs.",
     "hint": "Pick a question to see where it goes."
   },
   "frontend": {

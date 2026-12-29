@@ -7,8 +7,8 @@ export const size = { width: 1200, height: 630 };
 
 // The light theme of globals.css, which next/og cannot read.
 const HEAT = {
-  a: ["#A8742B", "#8A3F58", "#4B2F86", "#1F5CA8"],
-  b: ["#E2B768", "#C97F8C", "#8C74CC", "#69A9E6"],
+  a: ["#1B3FDB", "#1B3FDB", "#1B3FDB", "#1B3FDB"],
+  b: ["#5E83FF", "#5E83FF", "#5E83FF", "#5E83FF"],
 };
 
 const gradient = (name: "a" | "b", box: string) => {
@@ -24,7 +24,7 @@ const tube = ({ d, width }: { d: string; width: number }, i: number) => {
     `<path d="${d}" transform="translate(${offset * u} ${offset * u})" stroke="${colour}" stroke-width="${stroke * u}"/>`;
   const blur = (id: string, amount: number) =>
     `<filter id="${id}${i}" filterUnits="userSpaceOnUse" x="-2000" y="-2000" width="5000" height="5000"><feGaussianBlur stdDeviation="${amount * u}"/></filter>`;
-  return `${blur("a", 0.9)}${blur("b", 0.32)}${layer(0, "#1E1230", 16)}<g filter="url(#a${i})">${layer(-0.8, "url(#heat-a)", 9.5)}${layer(-1.4, "url(#heat-b)", 5)}</g><g filter="url(#b${i})">${layer(-2.7, "#FFFFFF", 1.5)}${layer(3.9, "#8D7F84", 0.7)}</g>`;
+  return `${blur("a", 0.9)}${blur("b", 0.32)}${layer(0, "#08156B", 16)}<g filter="url(#a${i})">${layer(-0.8, "url(#heat-a)", 9.5)}${layer(-1.4, "url(#heat-b)", 5)}</g><g filter="url(#b${i})">${layer(-2.7, "#FFFFFF", 1.5)}${layer(3.9, "#6574B9", 0.7)}</g>`;
 };
 
 interface Card {
@@ -41,7 +41,7 @@ export async function card({ title, note, tubes, viewBox, box = "0 0 640 400" }:
   const font = await readFile(join(process.cwd(), "src/assets/onest-600.ttf"));
   const art = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="${viewBox}" fill="none" stroke-linecap="round" stroke-linejoin="round">${gradient("a", box)}${gradient("b", box)}${tubes.map(tube).join("")}</svg>`;
   return new ImageResponse(
-    <div style={{ display: "flex", width: "100%", height: "100%", background: "#E0E0E4" }}>
+    <div style={{ display: "flex", width: "100%", height: "100%", background: "#DAE1EE" }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         alt=""
@@ -57,11 +57,11 @@ export async function card({ title, note, tubes, viewBox, box = "0 0 640 400" }:
           justifyContent: "space-between",
           width: 660,
           padding: "64px 0 60px 72px",
-          color: "#1B1822",
+          color: "#0E1638",
         }}
       >
         <div style={{ fontSize: 62, lineHeight: 1.08, letterSpacing: "-0.04em" }}>{title}</div>
-        <div style={{ fontSize: 28, color: "#3E3A49" }}>{note}</div>
+        <div style={{ fontSize: 28, color: "#323B5E" }}>{note}</div>
       </div>
     </div>,
     { ...size, fonts: [{ name: "Onest", data: font, weight: 600 }] }
