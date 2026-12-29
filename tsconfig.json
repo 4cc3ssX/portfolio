@@ -18,6 +18,9 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "incremental": true,
+    "types": [
+      "bun"
+    ],
     "plugins": [
       {
         "name": "next"
@@ -34,7 +37,6 @@
   },
   "include": [
     "env.d.ts",
-    "svgr.d.ts",
     "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",

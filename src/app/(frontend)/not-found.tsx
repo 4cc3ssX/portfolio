@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { ArrowLeft } from "lucide-react";
+import { SiteFooter } from "@/components/site-footer";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -10,24 +9,22 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center px-6">
-      <div className="text-center">
-        <p className="text-sm font-medium text-muted-foreground">404</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">
-          Page not found
-        </h1>
-        <p className="mt-4 text-muted-foreground">
-          Sorry, we couldn&apos;t find the page you&apos;re looking for.
+    <>
+      <main className="wrap flex min-h-[60vh] flex-col items-start justify-center gap-6 pt-20">
+        <h1 className="h2">This page doesn’t exist</h1>
+        <p className="max-w-[27em] text-xl">
+          The link may be old, or the address may have a typo in it.
         </p>
-        <div className="mt-8">
-          <Button asChild variant="outline" className="rounded-full">
-            <Link href="/">
-              <ArrowLeft className="mr-2 h-4 w-4" />
-              Back to home
-            </Link>
-          </Button>
+        <div className="flex flex-wrap gap-2.5">
+          <Link className="btn dark big" href="/">
+            Go to the home page
+          </Link>
+          <Link className="btn ghost big" href="/blog">
+            All articles
+          </Link>
         </div>
-      </div>
-    </div>
+      </main>
+      <SiteFooter />
+    </>
   );
 }

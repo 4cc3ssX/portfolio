@@ -4,13 +4,6 @@ declare global {
       NEXT_PUBLIC_CONTACT_EMAIL: string;
       NEXT_PUBLIC_SERVER_URL: string;
 
-      NEXT_PUBLIC_FIREBASE_API_KEY: string;
-      NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: string;
-      NEXT_PUBLIC_FIREBASE_PROJECT_ID: string;
-      NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET: string;
-      NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: string;
-      NEXT_PUBLIC_FIREBASE_APP_ID: string;
-
       DATABASE_URL: string;
       /** Session pooler (:5432). Migrations only — DDL must avoid pgbouncer. */
       DATABASE_URL_DIRECT?: string;
@@ -20,10 +13,8 @@ declare global {
       CRON_SECRET: string;
       BLOB_READ_WRITE_TOKEN?: string;
 
-      SEED_ADMIN_EMAIL?: string;
-      SEED_ADMIN_PASSWORD?: string;
-
-      GITHUB_TOKEN?: string;
+      /** Contact form. */
+      RESEND_API_KEY?: string;
     }
   }
 }

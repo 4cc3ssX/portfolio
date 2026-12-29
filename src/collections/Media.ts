@@ -7,8 +7,8 @@ import { anyone, authenticated, canDelete } from "@/access";
  * Animated GIFs: sharp reads only frame one when resizing, so any derivative
  * generated for a GIF is a static still. Payload has no per-mime-type way to
  * skip `imageSizes`, so instead the frontend never references a size for
- * `image/gif` — it uses the untouched original and renders it `unoptimized`.
- * See `mediaUrl()` in src/lib/payload/media.ts.
+ * `image/gif` — it renders the untouched original in a plain <img>.
+ * See the `img` override in src/components/blog/mdx-content.tsx.
  */
 export const Media: CollectionConfig = {
   slug: "media",

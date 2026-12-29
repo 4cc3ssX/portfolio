@@ -1,6 +1,0 @@
-{
-  "icon": true,
-  "replaceAttrValues": {
-    "currentColor": "{props.fill}"
-  }
-}

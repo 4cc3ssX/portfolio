@@ -1,0 +1,38 @@
+{
+  "name": "Ryam",
+  "fullName": "Hein Myat Thu",
+  "jobTitle": "Software Engineer",
+  "url": "https://ryamjs.dev",
+  "title": "Ryam, software engineer in Bangkok",
+  "description": "Ryam is a software engineer in Bangkok who builds pixel-perfect mobile and web apps, and the event-driven systems behind them.",
+  "resumeUrl": "https://drive.google.com/uc?export=download&id=1174pFnWpnGLKZ7eXxHT3wI0UT0BbBX0T",
+  "socials": [
+    { "name": "LinkedIn", "url": "https://www.linkedin.com/in/heinmyatthu" },
+    { "name": "GitHub", "url": "https://github.com/4cc3ssX" },
+    { "name": "X", "url": "https://x.com/ryam_dev" },
+    { "name": "Bluesky", "url": "https://bsky.app/profile/ryam-dev.bsky.social" }
+  ],
+  "hero": {
+    "status": "Available for work",
+    "heading": "Software that feels light and holds up",
+    "body": "I’m Ryam, a software engineer in Bangkok. I build pixel-perfect mobile and web apps, and the event-driven systems behind them."
+  },
+  "about": {
+    "heading": "I work the whole stack, from the interface people touch to the queue nobody sees.",
+    "body": "In more than five years I’ve worked on 15+ projects and 20+ open source contributions. I care about clean architecture, a good developer experience, and systems that are still easy to change years later.",
+    "facts": [
+      { "label": "Focus", "value": "Full stack, event-driven" },
+      { "label": "Experience", "value": "5+ years" },
+      { "label": "Based in", "value": "Bangkok, Thailand" },
+      { "label": "Runs on", "value": "Coffee and curiosity" }
+    ]
+  },
+  "writing": {
+    "home": "A four-part series on REST APIs that other people can stand to use. Start at the top.",
+    "index": "Notes and tutorials on building software: what worked, what broke, and what I’d do differently."
+  },
+  "contact": {
+    "heading": "Let’s work together",
+    "body": "I’m open to new roles, projects and ideas. A rough thought is enough to start, and saying hello is fine too."
+  }
+}

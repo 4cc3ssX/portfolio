@@ -1,13 +1,10 @@
-import { configs } from "@/shared/configs/site";
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import site from "@/content/site.json";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-    },
-    sitemap: `${configs.url}/sitemap.xml`,
-    host: configs.url,
+    // Images uploaded to posts are served from /api/media.
+    rules: { userAgent: "*", allow: ["/", "/api/media/"], disallow: ["/admin", "/api/"] },
+    sitemap: `${site.url}/sitemap.xml`,
   };
 }
