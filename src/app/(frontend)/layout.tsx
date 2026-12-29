@@ -31,8 +31,8 @@ export const metadata: Metadata = {
 // ponytail: follows the system, not the header's switch, which would need a script.
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#E0E0E4" },
-    { media: "(prefers-color-scheme: dark)", color: "#141219" },
+    { media: "(prefers-color-scheme: light)", color: "#DAE1EE" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B1026" },
   ],
 };
 

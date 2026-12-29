@@ -10,12 +10,12 @@ export function Experience() {
         className="rib rib-experience"
         data-stage="grow"
         width="1440"
-        height="3960"
-        viewBox="0 0 1440 3960"
+        height="4260"
+        viewBox="0 0 1440 4260"
         aria-hidden="true"
       >
         <Tube
-          d="M2400 40H1240A170 170 0 0 0 1070 210V3591A170 170 0 0 0 1240 3761H2400"
+          d="M2400 40H1240A170 170 0 0 0 1070 210V3891A170 170 0 0 0 1240 4061H2400"
           width={89.6}
           rim={0.55}
         />

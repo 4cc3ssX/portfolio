@@ -4,8 +4,8 @@
   "description": "I build pixel-perfect and performant Mobile and Web Apps.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#E0E0E4",
-  "theme_color": "#E0E0E4",
+  "background_color": "#DAE1EE",
+  "theme_color": "#DAE1EE",
   "icons": [
     {
       "src": "/images/icon-192.png",

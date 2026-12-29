@@ -1,4 +1,4 @@
-/** Where the four heat colours of a titanium tube sit along its gradient. */
+/** Where the four colours of a tube sit along its gradient. All alike in cobalt. */
 export const STOPS = [0, 0.36, 0.68, 1];
 
 /** The gradient's line across a drawing, corner to corner. */

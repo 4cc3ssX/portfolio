@@ -143,12 +143,12 @@ function heatOf(tube: SVGGElement, centre: { x: number; y: number }): Heat {
 }
 
 /**
- * Heated titanium: the drawing's layers, worked out for each point of a tube.
+ * Enamelled metal: the drawing's layers, worked out for each point of a tube.
  *
  * They glow with their own colour, so the tube matches the SVG it replaces. Only
  * the white line is a reflection, of the light in `studio`.
  */
-function titanium() {
+function enamel() {
   // Position and scale in the twin.
   const place = uniform(new Vector3()).onObjectUpdate(({ object }, self) => {
     if (object) self.value.set(object.position.x, object.position.y, object.scale.x);
@@ -358,7 +358,7 @@ export async function mountStage(container: HTMLElement) {
   const ball = new SphereGeometry(1, SIDES, SIDES / 2);
   const none = new Float32Array(ball.attributes.position.array.length);
   ball.setAttribute("runs", new Float32BufferAttribute(none, 3));
-  const { material, paint } = titanium();
+  const { material, paint } = enamel();
 
   const root = document.documentElement;
   const canvas = renderer.domElement;
