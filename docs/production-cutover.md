@@ -1,74 +1,41 @@
-# Production cutover
+# Releasing the glass redesign
 
-Nothing here has been run against production. The live site is still served by
-the legacy Drizzle tables in `public`, untouched.
+`main` deploys to production. Preview and production share one database, so
+never migrate from a preview.
 
-## 1. Environment
+## 1. Back up
 
-Add to Vercel (Production + Preview):
-
-| Variable | Notes |
-|---|---|
-| `PAYLOAD_SECRET` | already in `.env.local`; copy it to Vercel |
-| `DATABASE_URL_DIRECT` | Supabase **session** pooler, port **5432** — DDL only |
-| `BLOB_READ_WRITE_TOKEN` | create a Vercel Blob store first |
-| `NEXT_PUBLIC_SERVER_URL` | `https://ryamjs.dev` |
-| `PAYLOAD_PREVIEW_SECRET` | new random value |
-| `CRON_SECRET` | new random value; guards `/api/payload-jobs/*` |
-
-`DATABASE_URL` stays on the transaction pooler (`:6543`, `?pgbouncer=true`) for
-runtime. DDL must not run through it.
-
-> The adapter has **no `prepare` option** — that was an assumption in the plan
-> and does not exist. pgbouncer compatibility comes from `?pgbouncer=true`.
-
-## 2. Migrate
+`$DIRECT` is the Supabase **session** pooler URL (port 5432).
 
 ```bash
-export DATABASE_URL_DIRECT='<session pooler :5432 url>'
-bun run payload:migrate
+pg_dump "$DIRECT" --schema=payload --no-owner --no-acl > payload-backup.sql
 ```
 
-This creates the `payload` schema and 34 tables. It does not touch `public`.
-Verify:
+## 2. Migrate, before deploying
 
-```sql
-select nspname from pg_namespace where nspname in ('public','payload');
-select count(*) from information_schema.tables where table_schema='public';   -- still 10
-```
-
-## 3. Seed
+Payload 3.97 reads a column that production does not have yet. The migration
+only adds that column, so the current site keeps working.
 
 ```bash
-bun run export:legacy            # against production DATABASE_URL
-node --import tsx scripts/seed.ts
+DATABASE_URL="$DIRECT" DATABASE_URL_DIRECT="$DIRECT" bun run payload:migrate
 ```
 
-Expected counts: 4 posts, 12 projects, 5 experiences, 6 companies,
-25 technologies (21 featured), 10 media, 4 social links, 1 series.
+Pass both variables. Without them, Bun picks a database from the local env files.
 
-The seed reports any media it could not download — those keep their original
-external URL in `legacyUri` and should be re-uploaded by hand in `/admin`.
-Locally 1 of 10 (a Giphy cover) fell back this way.
+## 3. Contact form
+
+Verify `ryamjs.dev` in Resend and add `RESEND_API_KEY` to Vercel (Production and
+Preview). Until then the form says the message was not sent and shows the email
+address.
 
 ## 4. Deploy
 
-The frontend switches to the `payload` schema on this deploy. There is no
-downtime before it: `public` keeps serving until the new build goes live.
+Merge `feat/glass-revamp`. Then check `/`, `/blog`, one post, `/admin` and the
+contact form.
 
-Vercel cron (`vercel.json`) — **check the plan tier first**. Hobby allows only
-daily granularity and 2 crons, which degrades scheduled publishing to ~daily.
+## 5. Later: drop the unused tables
 
-## 5. First login
+Only once production is confirmed, and after a fresh backup. This deletes data.
 
-`/admin` → sign in with `SEED_ADMIN_EMAIL` and the password used for the seed.
-Change the password immediately.
-
-## 6. Only after production is confirmed green
-
-```bash
-psql "$DATABASE_URL_DIRECT" -f scripts/drop-legacy.sql
-```
-
-Never part of a deploy. Keep `data/legacy/*.json` (gitignored, local only) until
-you are certain.
+- Merge `chore/drop-portfolio-tables` and run step 2 again.
+- `scripts/drop-legacy.sql` removes the older tables in `public`.
