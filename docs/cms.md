@@ -43,8 +43,7 @@ Payload's CLI needs Node 22 (`.nvmrc`); Node 26 cannot load the config.
 
 Payload's tables live in a dedicated **`payload` Postgres schema**. Four
 tables (`users`, `projects`, `companies`, `experiences`) share a name with
-a legacy table in `public`, and the legacy tables keep serving production until
-cutover. `schemaName: 'payload'` in the adapter keeps them apart; Payload emits
+an older, unused table in `public`. `schemaName: 'payload'` in the adapter keeps them apart; Payload emits
 schema-qualified DDL but does not create the schema, so `bun run payload:migrate`
 runs `scripts/ensure-schema.ts` first.
 
@@ -53,18 +52,10 @@ auto-sync schema against whatever `DATABASE_URL` points at.
 
 ## Blog content is markdown
 
-`posts.content` stores raw markdown, not Lexical. The existing MDX pipeline
-(`remark-gfm`, `rehype-pretty-code`, and the `recma-mdx-html-override` that
-routes raw `<img>` tags through the MDX component map) renders it unchanged.
-
-That matters for GIFs: every cover is an animated Giphy embed written as
-
-```html
-<img src="…giphy.gif" alt="…" data-source="https://giphy.com/gifs/…" data-priority="true" />
-```
-
-Markdown's `![]()` cannot carry `data-source` or `data-priority`, so the
-**Insert GIF** button in the editor writes this exact shape.
+`posts.content` stores raw markdown, not Lexical. `src/components/blog/mdx-content.tsx`
+renders it with `remark-gfm` and `rehype-pretty-code`. The **Insert GIF** button
+in the editor writes an `<img>` tag, because markdown's `![]()` cannot carry the
+link back to Giphy.
 
 Images in posts render as a plain `<img>`. The Next image optimizer would turn
 an animation into a still, because sharp reads only the first frame.

@@ -11,7 +11,10 @@ never migrate from a preview.
 pg_dump "$DIRECT" --schema=payload --no-owner --no-acl > payload-backup.sql
 ```
 
-## 2. Migrate, before deploying
+## 2. Migrate, before pushing
+
+Pushing the branch or opening a pull request can build a preview, which reads
+the production database. So this comes before the push, not just the merge.
 
 Payload 3.97 reads a column that production does not have yet. The migration
 only adds that column, so the current site keeps working.

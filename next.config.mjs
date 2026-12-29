@@ -14,4 +14,18 @@ const nextConfig = {
   },
 };
 
-export default withPayload(nextConfig, { devBundleServerPackages: false });
+const payloadConfig = withPayload(nextConfig, { devBundleServerPackages: false });
+
+const config = {
+  ...payloadConfig,
+  // Payload asks every page for the visitor's colour scheme, which makes Chrome
+  // request the first page twice. Only the admin uses the answer.
+  headers: async () =>
+    (await payloadConfig.headers()).map((rule) =>
+      rule.headers.some(({ key }) => key === "Critical-CH")
+        ? { ...rule, source: "/admin/:path*" }
+        : rule
+    ),
+};
+
+export default config;

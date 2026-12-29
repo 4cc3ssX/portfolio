@@ -22,6 +22,9 @@ const SIDES = 48;
 /** Half the opening of a ring light, in radians. */
 const GAP = 1;
 
+/** Lets the browser scroll and paint between steps of the setup. */
+const pause = () => new Promise((resolve) => setTimeout(resolve));
+
 const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 
 /** One smooth run of a path. Sharp corners start a new run, capped by a ball. */
@@ -240,6 +243,7 @@ export async function mountStage(container: HTMLElement) {
   // Uses WebGPU, or WebGL 2 where that is missing.
   const renderer = new WebGPURenderer({ alpha: true, antialias: true });
   await renderer.init();
+  await pause();
 
   const scene = new Scene();
   scene.environment = studio(renderer);
@@ -260,6 +264,8 @@ export async function mountStage(container: HTMLElement) {
   canvas.style.position = "absolute";
   container.append(canvas);
 
+  await pause();
+
   const twins = new Map<SVGSVGElement, Twin>();
   const pointer = { x: 0, y: 0 };
   const pointerGoal = { x: 0, y: 0 };
@@ -267,6 +273,11 @@ export async function mountStage(container: HTMLElement) {
   let request = 0;
   let last = 0;
 
+  const add = (svg: SVGSVGElement) => {
+    const twin = new Twin(svg, ball, material);
+    twins.set(svg, twin);
+    scene.add(twin.group);
+  };
   /** Pages change without a reload, so match the SVGs on the page every frame. */
   const sync = () => {
     for (const [svg, twin] of twins) {
@@ -276,10 +287,7 @@ export async function mountStage(container: HTMLElement) {
       twins.delete(svg);
     }
     for (const svg of document.querySelectorAll<SVGSVGElement>("svg[data-stage]")) {
-      if (twins.has(svg)) continue;
-      const twin = new Twin(svg, ball, material);
-      twins.set(svg, twin);
-      scene.add(twin.group);
+      if (!twins.has(svg)) add(svg);
     }
   };
 
@@ -344,6 +352,13 @@ export async function mountStage(container: HTMLElement) {
     scene.environment?.dispose();
     renderer.dispose();
   };
+
+  // The first scroll starts all this, so it must not hold that scroll up.
+  for (const svg of document.querySelectorAll<SVGSVGElement>("svg[data-stage]")) {
+    add(svg);
+    await pause();
+  }
+  await renderer.compileAsync(scene, camera);
 
   addEventListener("scroll", schedule, { passive: true });
   addEventListener("resize", resize);
