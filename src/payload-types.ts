@@ -70,10 +70,6 @@ export interface Config {
     posts: Post;
     categories: Category;
     series: Series;
-    projects: Project;
-    technologies: Technology;
-    experiences: Experience;
-    companies: Company;
     media: Media;
     users: User;
     'payload-kv': PayloadKv;
@@ -87,10 +83,6 @@ export interface Config {
     posts: PostsSelect<false> | PostsSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     series: SeriesSelect<false> | SeriesSelect<true>;
-    projects: ProjectsSelect<false> | ProjectsSelect<true>;
-    technologies: TechnologiesSelect<false> | TechnologiesSelect<true>;
-    experiences: ExperiencesSelect<false> | ExperiencesSelect<true>;
-    companies: CompaniesSelect<false> | CompaniesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -103,16 +95,8 @@ export interface Config {
     defaultIDType: string;
   };
   fallbackLocale: null;
-  globals: {
-    'site-settings': SiteSetting;
-    navigation: Navigation;
-    'payload-jobs-stats': PayloadJobsStat;
-  };
-  globalsSelect: {
-    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
-    navigation: NavigationSelect<false> | NavigationSelect<true>;
-    'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
-  };
+  globals: {};
+  globalsSelect: {};
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -121,7 +105,6 @@ export interface Config {
   jobs: {
     tasks: {
       publishPost: TaskPublishPost;
-      refreshGithubStars: TaskRefreshGithubStars;
       schedulePublish: TaskSchedulePublish;
       inline: {
         input: unknown;
@@ -165,6 +148,9 @@ export interface Post {
    */
   excerpt: string;
   content: string;
+  /**
+   * Not shown on the site. Artwork is set per slug in src/content/covers.json.
+   */
   coverImage?: (string | null) | Media;
   author: string | User;
   /**
@@ -325,116 +311,6 @@ export interface Series {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "projects".
- */
-export interface Project {
-  id: string;
-  name: string;
-  /**
-   * Leave blank to generate from name.
-   */
-  slug: string;
-  description: string;
-  coverImage?: (string | null) | Media;
-  technologies?: (string | Technology)[] | null;
-  links?:
-    | {
-        label: string;
-        url: string;
-        type?: ('website' | 'repository' | 'app-store' | 'play-store' | 'package') | null;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * owner/repo — enables hourly star and fork sync.
-   */
-  githubRepo?: string | null;
-  githubStars?: number | null;
-  githubForks?: number | null;
-  startedAt: string;
-  endedAt?: string | null;
-  isActive?: boolean | null;
-  /**
-   * Show in the home-page Featured work section.
-   */
-  featured?: boolean | null;
-  order?: number | null;
-  seo?: {
-    /**
-     * Overrides the document title in <title> and OG tags.
-     */
-    title?: string | null;
-    description?: string | null;
-    /**
-     * Defaults to the cover image.
-     */
-    image?: (string | null) | Media;
-  };
-  updatedAt: string;
-  createdAt: string;
-  deletedAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "technologies".
- */
-export interface Technology {
-  id: string;
-  name: string;
-  /**
-   * Leave blank to generate from name.
-   */
-  slug: string;
-  /**
-   * Icon key from src/components/svgs/icons.ts. Leave a non-matching value to render without an icon.
-   */
-  term: string;
-  category?: ('language' | 'framework' | 'database' | 'infrastructure' | 'platform' | 'tool') | null;
-  /**
-   * 1–5. Only meaningful for featured technologies.
-   */
-  proficiency?: number | null;
-  /**
-   * Show in the home-page tech stack marquee.
-   */
-  featured?: boolean | null;
-  order?: number | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "experiences".
- */
-export interface Experience {
-  id: string;
-  position: string;
-  company: string | Company;
-  startedAt: string;
-  /**
-   * Leave blank for a current role.
-   */
-  endedAt?: string | null;
-  isCurrent?: boolean | null;
-  employmentType?: ('full-time' | 'part-time' | 'contract' | 'freelance') | null;
-  updatedAt: string;
-  createdAt: string;
-  deletedAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "companies".
- */
-export interface Company {
-  id: string;
-  name: string;
-  website?: string | null;
-  location?: string | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -502,7 +378,7 @@ export interface PayloadJob {
     | {
         executedAt: string;
         completedAt: string;
-        taskSlug: 'inline' | 'publishPost' | 'refreshGithubStars' | 'schedulePublish';
+        taskSlug: 'inline' | 'publishPost' | 'schedulePublish';
         taskID: string;
         input?:
           | {
@@ -535,19 +411,10 @@ export interface PayloadJob {
         id?: string | null;
       }[]
     | null;
-  taskSlug?: ('inline' | 'publishPost' | 'refreshGithubStars' | 'schedulePublish') | null;
+  taskSlug?: ('inline' | 'publishPost' | 'schedulePublish') | null;
   queue?: string | null;
   waitUntil?: string | null;
   processing?: boolean | null;
-  meta?:
-    | {
-        [k: string]: unknown;
-      }
-    | unknown[]
-    | string
-    | number
-    | boolean
-    | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -569,22 +436,6 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'series';
         value: string | Series;
-      } | null)
-    | ({
-        relationTo: 'projects';
-        value: string | Project;
-      } | null)
-    | ({
-        relationTo: 'technologies';
-        value: string | Technology;
-      } | null)
-    | ({
-        relationTo: 'experiences';
-        value: string | Experience;
-      } | null)
-    | ({
-        relationTo: 'companies';
-        value: string | Company;
       } | null)
     | ({
         relationTo: 'media';
@@ -683,84 +534,6 @@ export interface SeriesSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
   description?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "projects_select".
- */
-export interface ProjectsSelect<T extends boolean = true> {
-  name?: T;
-  slug?: T;
-  description?: T;
-  coverImage?: T;
-  technologies?: T;
-  links?:
-    | T
-    | {
-        label?: T;
-        url?: T;
-        type?: T;
-        id?: T;
-      };
-  githubRepo?: T;
-  githubStars?: T;
-  githubForks?: T;
-  startedAt?: T;
-  endedAt?: T;
-  isActive?: T;
-  featured?: T;
-  order?: T;
-  seo?:
-    | T
-    | {
-        title?: T;
-        description?: T;
-        image?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  deletedAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "technologies_select".
- */
-export interface TechnologiesSelect<T extends boolean = true> {
-  name?: T;
-  slug?: T;
-  term?: T;
-  category?: T;
-  proficiency?: T;
-  featured?: T;
-  order?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "experiences_select".
- */
-export interface ExperiencesSelect<T extends boolean = true> {
-  position?: T;
-  company?: T;
-  startedAt?: T;
-  endedAt?: T;
-  isCurrent?: T;
-  employmentType?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  deletedAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "companies_select".
- */
-export interface CompaniesSelect<T extends boolean = true> {
-  name?: T;
-  website?: T;
-  location?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -885,7 +658,6 @@ export interface PayloadJobsSelect<T extends boolean = true> {
   queue?: T;
   waitUntil?: T;
   processing?: T;
-  meta?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -923,253 +695,6 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "site-settings".
- */
-export interface SiteSetting {
-  id: string;
-  profile: {
-    name: string;
-    nickname: string;
-    title: string;
-    email: string;
-    location?: string | null;
-    avatar?: (string | null) | Media;
-    resumeUrl?: string | null;
-    calendarUrl?: string | null;
-  };
-  hero: {
-    eyebrow?: string | null;
-    headingLine1: string;
-    headingLine2?: string | null;
-    body: string;
-    primaryCtaLabel?: string | null;
-    primaryCtaHref?: string | null;
-    secondaryCtaLabel?: string | null;
-    secondaryCtaHref?: string | null;
-  };
-  /**
-   * The 5+ / 15+ / 20+ triplet under the hero.
-   */
-  stats?:
-    | {
-        value: string;
-        label: string;
-        id?: string | null;
-      }[]
-    | null;
-  about: {
-    heading: string;
-    body: string;
-    quickFacts?:
-      | {
-          label: string;
-          value: string;
-          id?: string | null;
-        }[]
-      | null;
-  };
-  contact: {
-    heading: string;
-    body: string;
-    ctaLabel?: string | null;
-  };
-  /**
-   * Rendered in the About section and the footer.
-   */
-  socialLinks?:
-    | {
-        platform: 'github' | 'linkedin' | 'x' | 'bluesky';
-        label: string;
-        url: string;
-        id?: string | null;
-      }[]
-    | null;
-  footerText?: string | null;
-  seo: {
-    defaultTitle: string;
-    defaultDescription: string;
-    keywords?:
-      | {
-          value: string;
-          id?: string | null;
-        }[]
-      | null;
-    ogImage?: (string | null) | Media;
-  };
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "navigation".
- */
-export interface Navigation {
-  id: string;
-  header?:
-    | {
-        label: string;
-        /**
-         * Route or hash anchor, e.g. "/projects" or "/#about".
-         */
-        href: string;
-        /**
-         * Hash anchors on the home page should stay unchecked.
-         */
-        includeInSitemap?: boolean | null;
-        priority?: number | null;
-        id?: string | null;
-      }[]
-    | null;
-  footer?:
-    | {
-        label: string;
-        /**
-         * Route or hash anchor, e.g. "/projects" or "/#about".
-         */
-        href: string;
-        id?: string | null;
-      }[]
-    | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "payload-jobs-stats".
- */
-export interface PayloadJobsStat {
-  id: string;
-  stats?:
-    | {
-        [k: string]: unknown;
-      }
-    | unknown[]
-    | string
-    | number
-    | boolean
-    | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "site-settings_select".
- */
-export interface SiteSettingsSelect<T extends boolean = true> {
-  profile?:
-    | T
-    | {
-        name?: T;
-        nickname?: T;
-        title?: T;
-        email?: T;
-        location?: T;
-        avatar?: T;
-        resumeUrl?: T;
-        calendarUrl?: T;
-      };
-  hero?:
-    | T
-    | {
-        eyebrow?: T;
-        headingLine1?: T;
-        headingLine2?: T;
-        body?: T;
-        primaryCtaLabel?: T;
-        primaryCtaHref?: T;
-        secondaryCtaLabel?: T;
-        secondaryCtaHref?: T;
-      };
-  stats?:
-    | T
-    | {
-        value?: T;
-        label?: T;
-        id?: T;
-      };
-  about?:
-    | T
-    | {
-        heading?: T;
-        body?: T;
-        quickFacts?:
-          | T
-          | {
-              label?: T;
-              value?: T;
-              id?: T;
-            };
-      };
-  contact?:
-    | T
-    | {
-        heading?: T;
-        body?: T;
-        ctaLabel?: T;
-      };
-  socialLinks?:
-    | T
-    | {
-        platform?: T;
-        label?: T;
-        url?: T;
-        id?: T;
-      };
-  footerText?: T;
-  seo?:
-    | T
-    | {
-        defaultTitle?: T;
-        defaultDescription?: T;
-        keywords?:
-          | T
-          | {
-              value?: T;
-              id?: T;
-            };
-        ogImage?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "navigation_select".
- */
-export interface NavigationSelect<T extends boolean = true> {
-  header?:
-    | T
-    | {
-        label?: T;
-        href?: T;
-        includeInSitemap?: T;
-        priority?: T;
-        id?: T;
-      };
-  footer?:
-    | T
-    | {
-        label?: T;
-        href?: T;
-        id?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "payload-jobs-stats_select".
- */
-export interface PayloadJobsStatsSelect<T extends boolean = true> {
-  stats?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "collections_widget".
  */
 export interface CollectionsWidget {
@@ -1188,17 +713,6 @@ export interface TaskPublishPost {
   };
   output: {
     published?: boolean | null;
-  };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "TaskRefreshGithubStars".
- */
-export interface TaskRefreshGithubStars {
-  input?: unknown;
-  output: {
-    updated?: number | null;
-    failed?: number | null;
   };
 }
 /**

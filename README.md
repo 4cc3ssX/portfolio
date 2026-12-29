@@ -1,40 +1,39 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# ryamjs.dev
 
-## Getting Started
+Portfolio and blog. Next.js, Tailwind, three.js on WebGPU, and Payload for blog posts.
 
-First, run the development server:
+| To change | Edit |
+| --- | --- |
+| Profile, jobs, skills, projects, page copy | JSON files in `src/content/` |
+| Blog posts | `/admin` ([docs/cms.md](docs/cms.md)) |
+| Artwork for a post | `src/content/covers.json`, by post slug. Posts without an entry use `default` |
+
+## Develop
+
+Needs Bun and the Node version in `.nvmrc`. Set up the local database first: [docs/cms.md](docs/cms.md).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
+bun install
 bun dev
+bun test
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## How the tubes work
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Each tube is an SVG path rendered on the server by `src/components/tube.tsx`. On
+the first scroll or pointer move, `src/components/stage.tsx` loads three.js and
+replaces every `<svg data-stage>` with a 3D copy built from the same path:
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+- `grow`: extends down the page as you scroll
+- `write`: writes itself as it comes into view
+- `turn`: turns away as you scroll past
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+It renders with WebGPU, or WebGL 2 where that is missing. Reduced motion, data
+saver and no GPU keep the SVG. Everything else that moves with the scroll is
+plain CSS (`animation-timeline`) at the end of `globals.css`.
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Contact form
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Sends through [Resend](https://resend.com) and needs `RESEND_API_KEY`, plus
+`ryamjs.dev` verified as a sending domain. Without them the form says that the
+message was not sent and shows the email address.

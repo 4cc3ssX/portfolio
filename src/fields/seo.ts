@@ -2,7 +2,7 @@ import type { Field } from "payload";
 
 /**
  * Per-document SEO overrides. Blank fields fall back to the document's own
- * title/excerpt and the siteSettings defaults at render time.
+ * title/excerpt at render time.
  */
 export const seoField = (): Field => ({
   name: "seo",

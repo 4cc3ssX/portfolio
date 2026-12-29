@@ -1,0 +1,7 @@
+[
+  { "name": "Mobile", "tools": ["React Native", "Expo", "Swift", "Kotlin"] },
+  { "name": "Web", "tools": ["Next.js", "TypeScript"] },
+  { "name": "Services", "tools": ["NestJS", "Express", "Socket.io", "Kafka", "n8n"] },
+  { "name": "Data", "tools": ["PostgreSQL", "MongoDB", "Drizzle", "Prisma", "Supabase", "Firebase"] },
+  { "name": "Infrastructure", "tools": ["Docker", "Kubernetes", "Terraform", "AWS"] }
+]

@@ -1,0 +1,56 @@
+{
+  "navibite": {
+    "name": "NaviBite",
+    "when": "2026, active",
+    "body": "A food discovery app for Myanmar, on iOS and Android. I’m head of product.",
+    "features": [
+      "Street food, cafés and local favourites by township and craving",
+      "Points for exploring and reviewing, traded for coupons at partner spots",
+      "Ratings and photos from local people, with AI-summarised highlights",
+      "Free listings for restaurants, with no commission"
+    ],
+    "stack": "React Native, Next.js, NestJS, PostgreSQL",
+    "appUrl": "https://go.navibite.app/",
+    "siteUrl": "https://www.navibite.app/"
+  },
+  "raven": {
+    "name": "Raven",
+    "when": "2025",
+    "body": "A group chat app with weekly quizzes and games, where everyone’s answers come back live.",
+    "stack": "NestJS, Socket.io, MongoDB, Docker",
+    "url": "https://heyraven.io/",
+    "linkLabel": "Visit heyraven.io"
+  },
+  "yeona": {
+    "name": "Yeona’s Luxe Looks",
+    "when": "2025",
+    "body": "The website of a luxury makeup brand that offers personal services and teaches makeup.",
+    "stack": "Next.js, NestJS, Drizzle, PostgreSQL",
+    "url": "https://yeonaluxelooks.com/",
+    "linkLabel": "Visit yeonaluxelooks.com"
+  },
+  "totp": {
+    "name": "react-native-nitro-totp",
+    "body": "My open-source library for the six-digit codes that guard a login. It creates and checks them natively on iOS and Android, in C++.",
+    "features": [
+      "TOTP and HOTP, to RFC 6238 and 4226",
+      "SHA-1, SHA-256 and SHA-512",
+      "Links for QR codes, and Expo development builds",
+      "MIT licensed"
+    ],
+    "url": "https://github.com/4cc3ssX/react-native-nitro-totp",
+    "install": "npm install react-native-nitro-totp react-native-nitro-modules",
+    "usage": "const secret = new NitroSecret().generate();\nconst totp = new NitroTotp();\n\nconst code = totp.generate(secret);\nconst ok = totp.validate(secret, code, { window: 1 });"
+  },
+  "more": [
+    { "name": "WeGoWhere", "year": "2024", "body": "Find events nearby and see who is going.", "stack": "React Native, TypeScript, NestJS, MongoDB", "url": "https://www.wegowhere.com/", "kinds": ["Products"] },
+    { "name": "@baronha/ting", "year": "2024", "body": "Toast notifications for React Native, native in Swift and Kotlin.", "stack": "React Native, iOS, Android", "url": "https://github.com/baronha/ting", "kinds": ["Open source"] },
+    { "name": "CityGo", "year": "2023", "body": "Search bus routes and stops, with live information.", "stack": "Next.js, React Native, MongoDB", "url": "https://github.com/4cc3ssX/citygo-app", "kinds": ["Products", "Open source"] },
+    { "name": "Mojaloop", "year": "2023", "body": "A reference model that lets digital payment services work together.", "stack": "Express, MongoDB, Kafka, TypeScript", "url": "https://mojaloop.io/", "kinds": ["Open source"] },
+    { "name": "react-native-totp-utils", "year": "2023", "body": "My earlier one-time code library, now retired for nitro-totp.", "stack": "React Native, C++", "url": "https://github.com/4cc3ssX/react-native-totp-utils", "kinds": ["Open source"] },
+    { "name": "react-native-hashkit", "year": "2022", "body": "A small hashing library for React Native, in Kotlin and Swift.", "stack": "iOS, Android", "url": "https://github.com/4cc3ssX/react-native-hashkit", "kinds": ["Open source"] },
+    { "name": "Re21", "year": "2022", "body": "A planned app that coaches adults towards financial resilience.", "stack": "React Native, TypeScript", "url": "https://www.re21.io/", "kinds": ["Products"] },
+    { "name": "Shwe Bank", "year": "2022", "body": "A mobile-friendly digital banking site for customers in Myanmar.", "stack": "Next.js", "url": "https://www.shwebank.com/", "kinds": ["Products"] },
+    { "name": "N1 Channel", "year": "2021", "body": "Streaming for Korean, Chinese and Japanese series and films.", "stack": "React Native, Android", "url": "https://play.google.com/store/apps/details?id=com.n1channel.app", "kinds": ["Products"] }
+  ]
+}

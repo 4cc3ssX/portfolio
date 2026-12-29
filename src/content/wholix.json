@@ -1,0 +1,56 @@
+{
+  "heading": "Features I’ve built at Wholix",
+  "body": "Wholix is an AI platform that runs a company’s sales, finance and support in one system. These aren’t separate products: they’re parts of its CRM, and I built most of them on my own.",
+  "scheduling": {
+    "name": "Meeting scheduling",
+    "body": "Booking that lives inside the CRM, along the lines of Calendly. You share a page, and the other person picks a time that really is free.",
+    "features": [
+      "Custom booking pages",
+      "Availability checks before a time is offered",
+      "Internal meetings scheduled in the same place"
+    ],
+    "hint": "Try the booking page: pick a day, then a time."
+  },
+  "notetaker": {
+    "name": "AI notetaker",
+    "body": "Turns a meeting into a transcript, a summary and tasks, and puts them back in the CRM.",
+    "transcript": [
+      "“We’d like to decide before the end of the month.”",
+      "“Then let’s keep it simple.”",
+      "“Could you send the quote by Friday?”",
+      "“Yes, and I’ll set up a call with your team.”"
+    ],
+    "summary": "They want to decide this month and need a quote first.",
+    "tasks": ["Send the quote by Friday", "Set up a call with the team"]
+  },
+  "voice": {
+    "name": "Voice agent",
+    "body": "Automated phone calls that handle CRM enquiries. The agent checks the calendar and books a call or meeting while the person is still on the line.",
+    "call": [
+      { "who": "caller", "text": "I’d like to talk to someone about pricing." },
+      { "who": "tool", "text": "Checks the calendar" },
+      { "who": "agent", "text": "Thursday at 10:30 is free. Shall I book it?" },
+      { "who": "caller", "text": "Yes, please." },
+      { "who": "tool", "text": "Books the meeting" }
+    ]
+  },
+  "chat": {
+    "name": "Chat assistant",
+    "body": "I reworked how the assistant inside Wholix decides who should answer. Each question now goes to the agent that knows that part of the CRM, and the agents can use more kinds of CRM tools.",
+    "hint": "Pick a question to see where it goes."
+  },
+  "frontend": {
+    "name": "A much lighter frontend",
+    "body": [
+      "I modernised the Wholix web app: retired deprecated and redundant code, cut packages it no longer needed, and made the heavy features load only when someone opens them.",
+      "It has 73% more automated tests than before."
+    ],
+    "cuts": [
+      { "label": "JavaScript loaded at startup", "result": "91% less", "remaining": 9.4 },
+      { "label": "Time until something shows", "result": "85% less", "remaining": 14.8 },
+      { "label": "Styling code", "result": "95% less", "remaining": 5.2 },
+      { "label": "Installed packages", "result": "35% fewer", "remaining": 64.7 }
+    ],
+    "note": "Each pair is scaled to its own starting point. Load time was measured on the login page over a simulated slow phone connection."
+  }
+}

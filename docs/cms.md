@@ -1,8 +1,7 @@
 # Payload CMS
 
-The site's content lives in Payload, served from the same Next.js app at
-`/admin`. Everything on the public site — posts, projects, experiences,
-technologies, and the home page copy — is editable there.
+Blog posts live in Payload, served from the same Next.js app at `/admin`.
+Everything else on the site is JSON in `src/content/`.
 
 ## Local development
 
@@ -10,9 +9,16 @@ technologies, and the home page copy — is editable there.
 supabase start                 # local Postgres on :54422
 bun run db:ensure-schema       # creates the `payload` schema
 bun run payload:migrate        # applies src/migrations
-bun run export:legacy          # dumps the old Supabase tables (needs prod DATABASE_URL)
-bun run seed                   # imports data/legacy/*.json through the Local API
 bun dev
+```
+
+A fresh database is empty. To work with the real posts, copy them from
+production. The dump reads production and writes only to the local file:
+
+```bash
+pg_dump "$PRODUCTION_DATABASE_URL_DIRECT" --schema=payload --no-owner --no-acl > payload.sql
+psql postgresql://postgres:postgres@127.0.0.1:54422/postgres -c 'DROP SCHEMA IF EXISTS payload CASCADE'
+psql postgresql://postgres:postgres@127.0.0.1:54422/postgres -f payload.sql
 ```
 
 `.env.development.local` points at the local Docker Supabase and takes
@@ -26,18 +32,17 @@ PAYLOAD_SECRET=<any 32+ chars>
 NEXT_PUBLIC_SERVER_URL=http://localhost:3000
 PAYLOAD_PREVIEW_SECRET=<any>
 CRON_SECRET=<any>
-SEED_ADMIN_EMAIL=hello@ryamjs.dev
-SEED_ADMIN_PASSWORD=<choose one>
 ```
 
 Payload's CLI needs Node 22 (`.nvmrc`); Node 26 cannot load the config.
-`bun` cannot run the seed either — Lexical's circular ESM breaks it — so use
-`node --import tsx scripts/seed.ts`.
+
+`next build` and `next start` ignore `.env.development.local`. They read
+`.env.local`, which is production.
 
 ## Schema isolation
 
 Payload's tables live in a dedicated **`payload` Postgres schema**. Four
-collections (`users`, `projects`, `companies`, `experiences`) share a name with
+tables (`users`, `projects`, `companies`, `experiences`) share a name with
 a legacy table in `public`, and the legacy tables keep serving production until
 cutover. `schemaName: 'payload'` in the adapter keeps them apart; Payload emits
 schema-qualified DDL but does not create the schema, so `bun run payload:migrate`
@@ -61,10 +66,14 @@ That matters for GIFs: every cover is an animated Giphy embed written as
 Markdown's `![]()` cannot carry `data-source` or `data-priority`, so the
 **Insert GIF** button in the editor writes this exact shape.
 
-Animated images must bypass the Next image optimizer — sharp resizes by reading
-frame one, turning an animation into a still. `isAnimatedSrc()`
-(`src/utils/images.ts`) drives the `unoptimized` prop everywhere an image URL
-comes from content.
+Images in posts render as a plain `<img>`. The Next image optimizer would turn
+an animation into a still, because sharp reads only the first frame.
+
+Some headings and paragraphs get special styling without extra markup: the first
+paragraph is set larger, and a `## Recap` heading with its list becomes a box. In
+code blocks, `title="example.ts"` adds a caption and `/400/` highlights text.
+
+The `coverImage` field is not shown. Artwork comes from `src/content/covers.json`.
 
 ## Publishing
 
@@ -72,15 +81,21 @@ comes from content.
 - **Preview** requires both `PAYLOAD_PREVIEW_SECRET` and a valid Payload session.
 - Setting `publishedAt` to a future date on a draft queues a `publishPost` job
   that publishes it at that moment.
-- `refreshGithubStars` syncs star/fork counts hourly onto `projects`, so the
-  `/projects` page never calls the GitHub API during a render.
-- Both job endpoints require `Authorization: Bearer $CRON_SECRET`.
+- The job endpoint requires `Authorization: Bearer $CRON_SECRET`.
 
 ## Deleting
 
-`posts`, `projects`, `media` and `experiences` use soft delete. A delete moves
+`posts` and `media` use soft delete. A delete moves
 the document to `/admin/collections/<slug>/trash`, where it can be restored or
 permanently removed. The frontend queries with `trash: false`.
+
+## Unused tables
+
+The `payload` schema still holds the tables for projects, technologies,
+experiences, companies and the two globals. Nothing reads them. The migration
+that drops them is on the `chore/drop-portfolio-tables` branch, because
+`payload migrate` runs everything pending: back up with
+`pg_dump --schema=payload` before merging it.
 
 ## Known issues
 
@@ -92,5 +107,3 @@ permanently removed. The frontend queries with `trash: false`.
   unknown or unpublished slug on the old site. Removing
   `src/app/(frontend)/loading.tsx` restored real 404s. If a loading state is
   wanted, scope it to a specific route that does not call `notFound()`.
-- `reactCompiler` is off. It has not been validated against Payload's admin
-  bundle; re-enable once `/admin` is confirmed clean.

@@ -72,7 +72,14 @@ export const Posts: CollectionConfig = {
         components: { Field: "@/payload/components/MarkdownEditor#MarkdownEditor" },
       },
     },
-    { name: "coverImage", type: "upload", relationTo: "media" },
+    {
+      name: "coverImage",
+      type: "upload",
+      relationTo: "media",
+      admin: {
+        description: "Not shown on the site. Artwork is set per slug in src/content/covers.json.",
+      },
+    },
     {
       name: "author",
       type: "relationship",

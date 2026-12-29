@@ -2,30 +2,22 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { postgresAdapter } from "@payloadcms/db-postgres";
-import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
 import { buildConfig } from "payload";
 import sharp from "sharp";
 
 import { Categories } from "@/collections/Categories";
-import { Companies } from "@/collections/Companies";
-import { Experiences } from "@/collections/Experiences";
 import { Media } from "@/collections/Media";
 import { Posts } from "@/collections/Posts";
-import { Projects } from "@/collections/Projects";
 import { Series } from "@/collections/Series";
-import { Technologies } from "@/collections/Technologies";
 import { Users } from "@/collections/Users";
-import { Navigation } from "@/globals/Navigation";
-import { SiteSettings } from "@/globals/SiteSettings";
 import { publishPostTask } from "@/jobs/publish-post";
-import { refreshGithubStarsTask } from "@/jobs/refresh-github-stars";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const isVercelBlobConfigured = Boolean(process.env.BLOB_READ_WRITE_TOKEN);
 
-/** Set by the `payload:migrate` and `seed` scripts. See the pool comment. */
+/** Set by the `payload:migrate` scripts. See the pool comment. */
 const useDirectConnection = process.env.PAYLOAD_DIRECT_CONNECTION === "true";
 
 export default buildConfig({
@@ -37,27 +29,17 @@ export default buildConfig({
     },
   },
 
-  collections: [
-    Posts,
-    Categories,
-    Series,
-    Projects,
-    Technologies,
-    Experiences,
-    Companies,
-    Media,
-    Users,
-  ],
-  globals: [SiteSettings, Navigation],
+  collections: [Posts, Categories, Series, Media, Users],
 
-  editor: lexicalEditor(),
+  // Nothing here uses it, so there is no reason to expose the endpoint.
+  graphQL: { disable: true },
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: { outputFile: path.resolve(dirname, "payload-types.ts") },
 
   db: postgresAdapter({
     pool: {
       // Runtime traffic goes through the transaction pooler (:6543); only DDL
-      // and bulk seeding use the session pooler (:5432) via
+      // uses the session pooler (:5432) via
       // DATABASE_URL_DIRECT.
       //
       // The flag matters: both variables are set in production, so a plain
@@ -84,9 +66,9 @@ export default buildConfig({
   }),
 
   jobs: {
-    tasks: [publishPostTask, refreshGithubStarsTask],
+    tasks: [publishPostTask],
     access: {
-      // Guards /api/payload-jobs/run and /handle-schedules, which are otherwise
+      // Guards /api/payload-jobs/run, which is otherwise
       // open to anyone who can reach the deployment.
       run: ({ req }) => {
         if (req.user) return true;
@@ -98,7 +80,7 @@ export default buildConfig({
     },
   },
 
-  // No SEO plugin: `seoField()` already gives posts and projects their
+  // No SEO plugin: `seoField()` already gives posts their
   // title/description/image overrides without a second competing `seo` group.
   plugins: [
     ...(isVercelBlobConfigured

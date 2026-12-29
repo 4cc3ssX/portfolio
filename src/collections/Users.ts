@@ -3,8 +3,7 @@ import { adminFieldAccess, authenticated, isAuthenticated } from "@/access";
 
 /**
  * Admin login *and* the post-author identity. Public site copy (slogan, hero,
- * socials) deliberately lives in the siteSettings global instead — this holds
- * only what an author byline needs.
+ * socials) lives in src/content/site.json instead.
  */
 export const Users: CollectionConfig = {
   slug: "users",
@@ -17,9 +16,7 @@ export const Users: CollectionConfig = {
   access: {
     // Not public: this is an auth collection, so `read: anyone` would expose
     // every editor's login email and roles on /api/users. The frontend never
-    // needs it — author bylines are resolved server-side through the Local
-    // API (which bypasses access control), and the public contact address
-    // comes from siteSettings.profile.email.
+    // needs it.
     read: authenticated,
     create: authenticated,
     update: authenticated,

@@ -34,10 +34,6 @@
   ],
   "crons": [
     {
-      "path": "/api/payload-jobs/handle-schedules?queue=nightly",
-      "schedule": "0 3 * * *"
-    },
-    {
       "path": "/api/payload-jobs/run?queue=default",
       "schedule": "10 3 * * *"
     }
