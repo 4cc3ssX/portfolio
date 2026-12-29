@@ -135,9 +135,6 @@
 
 @layer base {
   html {
-    /* With both set, the body clips the ribbons itself. Set only there, it is
-       handed to the window, which phones can still drag sideways. */
-    overflow-x: clip;
     background: var(--bg);
     scroll-padding-top: 110px;
   }
@@ -156,7 +153,6 @@
     position: relative;
     /* Keeps the 3D stage (z-index -10) above the page background. */
     isolation: isolate;
-    overflow-x: clip;
     background: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
@@ -294,6 +290,11 @@
     text-decoration-thickness: 2px;
   }
 
+  /* Clipped here, not on html or body: Safari on iPhone shakes a sticky header
+     while scrolling if anything around it has overflow: clip. */
+  main:has(.rib) {
+    overflow-x: clip;
+  }
   /* Decorative ribbons, centred on a 1440px stage */
   .rib {
     position: absolute;
