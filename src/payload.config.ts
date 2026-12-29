@@ -15,8 +15,6 @@ import { publishPostTask } from "@/jobs/publish-post";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
-const isVercelBlobConfigured = Boolean(process.env.BLOB_READ_WRITE_TOKEN);
-
 /** Set by the `payload:migrate` scripts. See the pool comment. */
 const useDirectConnection = process.env.PAYLOAD_DIRECT_CONNECTION === "true";
 
@@ -83,17 +81,17 @@ export default buildConfig({
   // No SEO plugin: `seoField()` already gives posts their
   // title/description/image overrides without a second competing `seo` group.
   plugins: [
-    ...(isVercelBlobConfigured
-      ? [
-          vercelBlobStorage({
-            collections: { media: true },
-            token: process.env.BLOB_READ_WRITE_TOKEN as string,
-            // Vercel caps server request bodies well below what a large GIF
-            // needs; client uploads go browser -> Blob directly.
-            clientUploads: true,
-          }),
-        ]
-      : []),
+    vercelBlobStorage({
+      collections: { media: true },
+      // Without a token (local development) uploads go to disk.
+      token: process.env.BLOB_READ_WRITE_TOKEN,
+      // Vercel caps server request bodies well below what a large GIF
+      // needs; client uploads go browser -> Blob directly.
+      clientUploads: true,
+      // Keeps the plugin's columns in the schema without a token too. Otherwise
+      // migrations made locally miss columns that production queries.
+      alwaysInsertFields: true,
+    }),
   ],
 
   sharp,

@@ -206,6 +206,8 @@ export interface Media {
    * Set only when the seed could not download the original file. Re-upload to clear.
    */
   legacyUri?: string | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   deletedAt?: string | null;
@@ -547,6 +549,8 @@ export interface MediaSelect<T extends boolean = true> {
   sourceUrl?: T;
   blurDataURL?: T;
   legacyUri?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   deletedAt?: T;

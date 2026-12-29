@@ -16,8 +16,8 @@ pg_dump "$DIRECT" --schema=payload --no-owner --no-acl > payload-backup.sql
 Pushing the branch or opening a pull request can build a preview, which reads
 the production database. So this comes before the push, not just the merge.
 
-Payload 3.97 reads a column that production does not have yet. The migration
-only adds that column, so the current site keeps working.
+Payload 3.97 reads three columns that the older version did not have. The two
+migrations only add them, so the current site keeps working.
 
 ```bash
 DATABASE_URL="$DIRECT" DATABASE_URL_DIRECT="$DIRECT" bun run payload:migrate
