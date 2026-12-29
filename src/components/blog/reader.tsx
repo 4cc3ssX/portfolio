@@ -14,23 +14,21 @@ const SIZES = [
   ["l", "Larger text", 24],
 ] as const;
 
-const DEFAULTS = { size: "m", dark: false };
-
 /** The article sheet with its contents list and reading options. */
 export function Reader({ headings, children }: ReaderProps) {
-  const [options, setOptions] = useState(DEFAULTS);
+  const [size, setSize] = useState("m");
   const [current, setCurrent] = useState(headings[0]?.id);
   const [open, setOpen] = useState(false);
   const [copied, copy] = useCopy();
 
-  // ponytail: applied after hydration, so a returning dark reader sees one
-  // light frame first. An inline script in <head> would remove it.
+  // ponytail: applied after hydration, so a returning reader sees the text
+  // resize once. An inline script in <head> would remove it.
   useEffect(() => {
     try {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- only the browser knows
-      setOptions({ ...DEFAULTS, ...JSON.parse(localStorage.getItem("reader") ?? "{}") });
+      setSize(localStorage.getItem("text-size") ?? "m");
     } catch {
-      // Storage blocked or corrupted: the defaults are fine.
+      // Storage blocked: the default is fine.
     }
   }, []);
 
@@ -46,11 +44,10 @@ export function Reader({ headings, children }: ReaderProps) {
     return () => removeEventListener("scroll", update);
   }, [headings]);
 
-  const change = (patch: Partial<typeof DEFAULTS>) => {
-    const next = { ...options, ...patch };
-    setOptions(next);
+  const change = (next: string) => {
+    setSize(next);
     try {
-      localStorage.setItem("reader", JSON.stringify(next));
+      localStorage.setItem("text-size", next);
     } catch {
       // Still applies to this visit.
     }
@@ -75,27 +72,19 @@ export function Reader({ headings, children }: ReaderProps) {
   const tools = (
     <div className="gl tools">
       <div role="group" aria-label="Text size" className="flex">
-        {SIZES.map(([size, label, px]) => (
+        {SIZES.map(([option, label, px]) => (
           <button
-            key={size}
+            key={option}
             type="button"
             className="sg"
-            aria-pressed={options.size === size}
+            aria-pressed={size === option}
             aria-label={label}
-            onClick={() => change({ size })}
+            onClick={() => change(option)}
           >
             <span style={{ fontSize: px }}>A</span>
           </button>
         ))}
       </div>
-      <button
-        type="button"
-        className="sg"
-        aria-label={options.dark ? "Switch to light mode" : "Switch to dark mode"}
-        onClick={() => change({ dark: !options.dark })}
-      >
-        {options.dark ? "Light" : "Dark"}
-      </button>
       <button
         type="button"
         className="sg"
@@ -107,7 +96,7 @@ export function Reader({ headings, children }: ReaderProps) {
   );
 
   return (
-    <div className="wrap agrid" data-dark={options.dark ? "yes" : "no"} data-size={options.size}>
+    <div className="wrap agrid" data-size={size}>
       <aside className="side" aria-label="On this page">
         {headings.length > 0 && (
           <>
@@ -122,7 +111,7 @@ export function Reader({ headings, children }: ReaderProps) {
           {headings.length > 0 && (
             <button
               type="button"
-              className="sg bg-soft"
+              className="sg bg-tint"
               aria-expanded={open}
               onClick={() => setOpen(!open)}
             >

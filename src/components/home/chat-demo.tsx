@@ -44,19 +44,19 @@ export function ChatDemo() {
         >
           <path
             d={`${WIRE_IN.join("")}${WIRE_OUT.map((wire) => `M50 150${wire}`).join("")}`}
-            stroke="#A9B4BA"
+            className="stroke-(--wire)/70"
             strokeWidth="3"
             vectorEffect="non-scaling-stroke"
           />
           <path
             d={WIRE_IN[asked] + WIRE_OUT[agent]}
-            stroke="#14191C"
+            className="stroke-fill"
             strokeWidth="8"
             strokeLinecap="round"
             vectorEffect="non-scaling-stroke"
           />
         </svg>
-        <span className="absolute top-1/2 left-1/2 size-11 -translate-1/2 rounded-full border-[6px] border-white bg-[#14191C] shadow-[0_0_0_1px_#717D84,0_10px_18px_-8px_#14191C]" />
+        <span className="absolute top-1/2 left-1/2 size-11 -translate-1/2 rounded-full border-[6px] border-card bg-fill shadow-[0_0_0_1px_var(--edge),0_10px_18px_-8px_var(--sh1)]" />
       </div>
       <ul className="flex flex-col gap-3.5">
         {AGENTS.map(([name, job], i) => (

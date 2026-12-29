@@ -1,7 +1,8 @@
 [
-  { "name": "Mobile", "tools": ["React Native", "Expo", "Swift", "Kotlin"] },
-  { "name": "Web", "tools": ["Next.js", "TypeScript"] },
-  { "name": "Services", "tools": ["NestJS", "Express", "Socket.io", "Kafka", "n8n"] },
-  { "name": "Data", "tools": ["PostgreSQL", "MongoDB", "Drizzle", "Prisma", "Supabase", "Firebase"] },
-  { "name": "Infrastructure", "tools": ["Docker", "Kubernetes", "Terraform", "AWS"] }
+  { "name": "Frameworks", "tools": ["ExpressJS", "NestJS", "NextJS", "React Native", "Socket.io"] },
+  { "name": "Languages", "tools": ["TypeScript", "C++", "Kotlin", "Swift"] },
+  { "name": "Databases", "tools": ["MongoDB", "Drizzle", "PostgreSQL", "Prisma"] },
+  { "name": "Infrastructure", "tools": ["Docker", "Kafka", "Kubernetes", "Terraform"] },
+  { "name": "Platforms", "tools": ["AWS", "Firebase", "Supabase"] },
+  { "name": "Tools", "tools": ["n8n"] }
 ]

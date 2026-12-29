@@ -2,55 +2,107 @@
   "navibite": {
     "name": "NaviBite",
     "when": "2026, active",
-    "body": "A food discovery app for Myanmar, on iOS and Android. I’m head of product.",
-    "features": [
-      "Street food, cafés and local favourites by township and craving",
-      "Points for exploring and reviewing, traded for coupons at partner spots",
-      "Ratings and photos from local people, with AI-summarised highlights",
-      "Free listings for restaurants, with no commission"
-    ],
-    "stack": "React Native, Next.js, NestJS, PostgreSQL",
+    "body": "Discover street food gems, cafés and hidden local favorites in Myanmar. Earn rewards and read honest reviews from real local foodies.",
+    "stack": "React Native, NextJS, PostgreSQL, NestJS, AWS",
     "appUrl": "https://go.navibite.app/",
     "siteUrl": "https://www.navibite.app/"
   },
   "raven": {
     "name": "Raven",
     "when": "2025",
-    "body": "A group chat app with weekly quizzes and games, where everyone’s answers come back live.",
-    "stack": "NestJS, Socket.io, MongoDB, Docker",
+    "body": "Raven lives in your group chat, bringing friends close with fun weekly quizzes and games that sparks laughter and keep your bonds strong.",
+    "stack": "NestJS, Socket.io, MongoDB, Docker, Terraform, AWS, n8n",
     "url": "https://heyraven.io/",
     "linkLabel": "Visit heyraven.io"
   },
   "yeona": {
     "name": "Yeona’s Luxe Looks",
     "when": "2025",
-    "body": "The website of a luxury makeup brand that offers personal services and teaches makeup.",
-    "stack": "Next.js, NestJS, Drizzle, PostgreSQL",
+    "body": "Yeona’s Luxe Looks is a luxury-focused, modern, and artistic makeup brand offering personalized makeup services, premium beauty experiences, and professional-level makeup education. The brand is built around elegance, empowerment, and artistry.",
+    "stack": "NextJS, NestJS, Drizzle, PostgreSQL, n8n, AWS",
     "url": "https://yeonaluxelooks.com/",
     "linkLabel": "Visit yeonaluxelooks.com"
   },
   "totp": {
     "name": "react-native-nitro-totp",
-    "body": "My open-source library for the six-digit codes that guard a login. It creates and checks them natively on iOS and Android, in C++.",
-    "features": [
-      "TOTP and HOTP, to RFC 6238 and 4226",
-      "SHA-1, SHA-256 and SHA-512",
-      "Links for QR codes, and Expo development builds",
-      "MIT licensed"
-    ],
+    "body": "Built with Nitro modules by Marc, this blazingly fast library brings secure TOTP generation to React Native with top-notch performance. 🔥",
+    "stack": "Android, iOS, C++, TypeScript",
     "url": "https://github.com/4cc3ssX/react-native-nitro-totp",
     "install": "npm install react-native-nitro-totp react-native-nitro-modules",
     "usage": "const secret = new NitroSecret().generate();\nconst totp = new NitroTotp();\n\nconst code = totp.generate(secret);\nconst ok = totp.validate(secret, code, { window: 1 });"
   },
   "more": [
-    { "name": "WeGoWhere", "year": "2024", "body": "Find events nearby and see who is going.", "stack": "React Native, TypeScript, NestJS, MongoDB", "url": "https://www.wegowhere.com/", "kinds": ["Products"] },
-    { "name": "@baronha/ting", "year": "2024", "body": "Toast notifications for React Native, native in Swift and Kotlin.", "stack": "React Native, iOS, Android", "url": "https://github.com/baronha/ting", "kinds": ["Open source"] },
-    { "name": "CityGo", "year": "2023", "body": "Search bus routes and stops, with live information.", "stack": "Next.js, React Native, MongoDB", "url": "https://github.com/4cc3ssX/citygo-app", "kinds": ["Products", "Open source"] },
-    { "name": "Mojaloop", "year": "2023", "body": "A reference model that lets digital payment services work together.", "stack": "Express, MongoDB, Kafka, TypeScript", "url": "https://mojaloop.io/", "kinds": ["Open source"] },
-    { "name": "react-native-totp-utils", "year": "2023", "body": "My earlier one-time code library, now retired for nitro-totp.", "stack": "React Native, C++", "url": "https://github.com/4cc3ssX/react-native-totp-utils", "kinds": ["Open source"] },
-    { "name": "react-native-hashkit", "year": "2022", "body": "A small hashing library for React Native, in Kotlin and Swift.", "stack": "iOS, Android", "url": "https://github.com/4cc3ssX/react-native-hashkit", "kinds": ["Open source"] },
-    { "name": "Re21", "year": "2022", "body": "A planned app that coaches adults towards financial resilience.", "stack": "React Native, TypeScript", "url": "https://www.re21.io/", "kinds": ["Products"] },
-    { "name": "Shwe Bank", "year": "2022", "body": "A mobile-friendly digital banking site for customers in Myanmar.", "stack": "Next.js", "url": "https://www.shwebank.com/", "kinds": ["Products"] },
-    { "name": "N1 Channel", "year": "2021", "body": "Streaming for Korean, Chinese and Japanese series and films.", "stack": "React Native, Android", "url": "https://play.google.com/store/apps/details?id=com.n1channel.app", "kinds": ["Products"] }
+    {
+      "name": "WeGoWhere",
+      "year": "2024",
+      "body": "Discover trending events around you, see who’s joining and hop on it right away. No more begging the same friends for stuff you wanna do.",
+      "stack": "React Native, TypeScript, NestJS, MongoDB, Socket.io, BullMQ, Docker, Terraform, AWS",
+      "url": "https://www.wegowhere.com/",
+      "kinds": ["Products"]
+    },
+    {
+      "name": "@baronha/ting",
+      "year": "2024",
+      "body": "A flexible and customizable React toast notification library with support for positioning, custom rendering, click handlers, and duration control, with Swift and Kotlin implementations for native platforms.",
+      "stack": "Android, iOS, React Native",
+      "url": "https://github.com/baronha/ting",
+      "kinds": ["Open source"]
+    },
+    {
+      "name": "CityGo",
+      "year": "2023",
+      "body": "CityGo is a Next.js application that simplifies the process of searching for bus routes and stops. With a user-friendly interface, it offers real-time information and seamless navigation to help users plan their journeys effortlessly.",
+      "stack": "NextJS, React Native, MongoDB",
+      "url": "https://github.com/4cc3ssX/citygo-app",
+      "kinds": ["Products", "Open source"]
+    },
+    {
+      "name": "react-native-totp-utils",
+      "year": "2023",
+      "body": "(Deprecated) This library used to handle TOTP generation but was retired in favor of something way cooler and faster! 🚀",
+      "stack": "Android, iOS, React Native, C++",
+      "url": "https://github.com/4cc3ssX/react-native-totp-utils",
+      "kinds": ["Open source"]
+    },
+    {
+      "name": "Mojaloop",
+      "year": "2023",
+      "body": "Mojaloop was designed to provide a reference model for payment interoperability, that can be used to overcome barriers that have slowed the spread of digital financial services.",
+      "stack": "ExpressJS, MongoDB, Kafka, TypeScript, Docker, Kubernetes",
+      "url": "https://mojaloop.io/",
+      "kinds": ["Open source"]
+    },
+    {
+      "name": "react-native-hashkit",
+      "year": "2022",
+      "body": "A lightweight React Native mini crypto library for hashing functionalities, written in Kotlin and Swift for optimized cross-platform performance.",
+      "stack": "Android, iOS",
+      "url": "https://github.com/4cc3ssX/react-native-hashkit",
+      "kinds": ["Open source"]
+    },
+    {
+      "name": "Re21",
+      "year": "2022",
+      "body": "Re21 will be a coach for aspiring adults who want to make sound financial decisions and to take control of their finances. Unlike other financial planners, Re21 will provide tools for financial freedom & resilience.",
+      "stack": "Android, iOS, React Native, TypeScript",
+      "url": "https://www.re21.io/",
+      "kinds": ["Products"]
+    },
+    {
+      "name": "Shwe Bank",
+      "year": "2022",
+      "body": "The Shwe Bank website, built with Next.js, delivers a fast and user-friendly digital banking experience for customers in Myanmar. It features secure online banking, account management, and easy access to financial services, all optimized for both desktop and mobile devices.",
+      "stack": "Web, NextJS",
+      "url": "https://www.shwebank.com/",
+      "kinds": ["Products"]
+    },
+    {
+      "name": "N1 Channel",
+      "year": "2021",
+      "body": "A React Native app to stream Korean, Chinese, and Japanese series and movies in one place. Built with React Native Ant Design for a sleek UI, it features React Native Video with custom controls for an enhanced streaming experience.",
+      "stack": "Android, React Native",
+      "url": "https://play.google.com/store/apps/details?id=com.n1channel.app",
+      "kinds": ["Products"]
+    }
   ]
 }

@@ -1,11 +1,11 @@
 {
-  "name": "Ryam, software engineer",
+  "name": "Ryam - Software Engineer",
   "short_name": "Ryam",
-  "description": "Portfolio and writing by Ryam, a software engineer in Bangkok.",
+  "description": "I build pixel-perfect and performant Mobile and Web Apps.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#DDE2E5",
-  "theme_color": "#DDE2E5",
+  "background_color": "#E0E0E4",
+  "theme_color": "#E0E0E4",
   "icons": [
     {
       "src": "/images/icon-192.png",

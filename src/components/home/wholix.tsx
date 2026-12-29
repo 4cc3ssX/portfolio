@@ -36,18 +36,18 @@ export function Wholix() {
               aria-label="Example: four lines of a meeting transcript become a short summary and two tasks"
               className="mt-auto"
             >
-              <div className="rounded-3xl border border-[#A4AFB5] px-[22px] pt-[18px] pb-10 text-base">
+              <div className="rounded-3xl border border-line px-[22px] pt-[18px] pb-10 text-base">
                 {notetaker.transcript.map((line) => (
                   <p key={line}>{line}</p>
                 ))}
               </div>
-              <div className="mx-3.5 -mt-6 flex flex-col gap-2.5 rounded-3xl bg-white px-[22px] py-5 shadow-[0_16px_34px_-20px_rgba(20,28,34,.6)]">
+              <div className="mx-3.5 -mt-6 flex flex-col gap-2.5 rounded-3xl bg-card px-[22px] py-5 shadow-[0_16px_34px_-20px_var(--sh1)]">
                 <p className="font-semibold">Summary</p>
                 <p className="pb-1 text-[17px] text-pretty">{notetaker.summary}</p>
                 <p className="font-semibold">Tasks</p>
                 {notetaker.tasks.map((task) => (
                   <p key={task} className="flex items-center gap-3">
-                    <span className="size-5 flex-none rounded-[7px] border-2 border-[#14191C]" />
+                    <span className="size-5 flex-none rounded-[7px] border-2 border-ink" />
                     {task}
                   </p>
                 ))}
@@ -57,7 +57,7 @@ export function Wholix() {
 
           <article className="glass-dark card reveal flex flex-col gap-4">
             <h3 className="h3 small">{voice.name}</h3>
-            <p className="text-pretty text-[#D9E0E4]">{voice.body}</p>
+            <p className="text-pretty text-deepsub">{voice.body}</p>
             <svg
               viewBox="0 0 600 64"
               preserveAspectRatio="none"

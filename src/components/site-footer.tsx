@@ -28,10 +28,10 @@ export function BigFooter() {
         aria-label="Ryam"
         className="block h-auto w-full overflow-visible"
       >
-        <Tube d={WORDMARK} width={16} />
+        <Tube d={WORDMARK} width={16} rim={0.2} viewBox="12 0 366 142" />
       </svg>
       <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-1 pt-9 text-[17px]">
-        <p>Designed and built by Ryam</p>
+        <p>{site.footer}</p>
         <Socials />
       </div>
     </footer>

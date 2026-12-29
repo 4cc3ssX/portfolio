@@ -32,7 +32,7 @@ export function Projects() {
         <h2 className="h2">Things I’ve built and helped build</h2>
 
         <article className="gl split reveal mt-10 desk:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-          <div className="relative min-h-[clamp(300px,40vw,580px)] overflow-hidden rounded-[28px] bg-[#C5CDD2]">
+          <div className="relative min-h-[clamp(300px,40vw,580px)] overflow-hidden rounded-[28px] bg-(--water)">
             <StreetMap />
             <div className="gl absolute bottom-5 left-5 rounded-3xl px-[22px] py-4">
               <p className="text-xl leading-[1.3] font-semibold">Mohinga</p>
@@ -45,11 +45,6 @@ export function Projects() {
               <p className="text-base">{navibite.when}</p>
             </div>
             <p className="text-pretty">{navibite.body}</p>
-            <ul className="feat">
-              {navibite.features.map((feature) => (
-                <li key={feature}>{feature}</li>
-              ))}
-            </ul>
             <p className="text-base text-sub">{navibite.stack}</p>
             <div className="mt-auto flex flex-wrap gap-2">
               <a className="btn dark" href={navibite.appUrl}>
@@ -90,15 +85,11 @@ export function Projects() {
             <h3 className="text-[clamp(28px,2.9vw,40px)] leading-[1.12] font-semibold tracking-[-0.035em] wrap-anywhere">
               {totp.name}
             </h3>
-            <p className="text-pretty text-[#D9E0E4]">{totp.body}</p>
-            <ul className="feat text-[#D9E0E4]">
-              {totp.features.map((feature) => (
-                <li key={feature}>{feature}</li>
-              ))}
-            </ul>
+            <p className="text-pretty text-deepsub">{totp.body}</p>
+            <p className="text-base text-deepsub">{totp.stack}</p>
             <div className="flex flex-wrap gap-2 pt-1.5">
               <CopyInstall command={totp.install} />
-              <a className="btn border border-[#7C888F] text-white" href={totp.url}>
+              <a className="btn border border-white/55 text-white!" href={totp.url}>
                 View on GitHub
               </a>
             </div>
@@ -108,7 +99,7 @@ export function Projects() {
             <pre
               tabIndex={0}
               aria-label="Usage example"
-              className="overflow-x-auto rounded-3xl bg-white/[.07] px-[26px] py-[22px] font-mono text-sm leading-[1.75] text-[#EEF2F4] [color-scheme:dark] [scrollbar-width:thin]"
+              className="overflow-x-auto rounded-3xl bg-white/[.07] px-[26px] py-[22px] font-mono text-sm leading-[1.75] text-deepsub [color-scheme:dark] [scrollbar-width:thin]"
             >
               <code>{totp.usage}</code>
             </pre>

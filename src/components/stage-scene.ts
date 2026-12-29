@@ -1,7 +1,7 @@
 import {
-  BufferAttribute,
   CatmullRomCurve3,
-  CircleGeometry,
+  Color,
+  Float32BufferAttribute,
   Group,
   Mesh,
   MeshBasicMaterial,
@@ -12,9 +12,22 @@ import {
   Scene,
   SphereGeometry,
   TubeGeometry,
+  Vector2,
   Vector3,
   WebGPURenderer,
 } from "three/webgpu";
+import {
+  attribute,
+  mix,
+  normalView,
+  positionLocal,
+  smoothstep,
+  transformNormalToView,
+  uniform,
+  vec2,
+  vec3,
+} from "three/tsl";
+import { STOPS } from "@/lib/heat";
 
 /** The canvas hangs over the viewport by this share above and below. */
 const OVERSCAN = 0.25;
@@ -24,6 +37,15 @@ const GAP = 1;
 
 /** Lets the browser scroll and paint between steps of the setup. */
 const pause = () => new Promise((resolve) => setTimeout(resolve));
+
+/** The line a tube's heat colours run along, in the coordinates of its twin. */
+interface Heat {
+  from: Vector2;
+  /** Divided by its own squared length, so a dot product gives 0 to 1. */
+  along: Vector2;
+  /** How strong the thin line on the shaded side is. */
+  rim: number;
+}
 
 const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 
@@ -37,7 +59,8 @@ class Run {
     readonly points: Vector3[],
     radius: number,
     ball: SphereGeometry,
-    material: MeshPhysicalMaterial
+    material: MeshPhysicalMaterial,
+    heat: Heat
   ) {
     // Loops such as a zero need matching tangents where they meet.
     const closed = points[0].distanceTo(points[points.length - 1]) < radius * 0.01;
@@ -47,11 +70,19 @@ class Run {
       new TubeGeometry(curve, points.length - 1, radius, SIDES, closed),
       material
     );
+    // Which way the tube runs, for the shading. Each ring has SIDES + 1 points.
+    const runs = this.tube.geometry.tangents.flatMap((tangent) =>
+      Array.from({ length: SIDES + 1 }, () => tangent.toArray()).flat()
+    );
+    this.tube.geometry.setAttribute("runs", new Float32BufferAttribute(runs, 3));
     const tail = new Mesh(ball, material);
     this.head = new Mesh(ball, material);
     for (const cap of [tail, this.head]) cap.scale.setScalar(radius);
     tail.position.copy(points[0]);
     this.group.add(this.tube, tail, this.head);
+    // `out` is the way a ball at a tube's end faces. A tube itself has none.
+    for (const mesh of this.group.children) mesh.userData = { ...heat, out: new Vector2() };
+    face(tail, points[1], points[0]);
   }
 
   /** Shows the first `amount` (0 to 1) of the run. */
@@ -62,11 +93,16 @@ class Run {
     this.tube.geometry.setDrawRange(0, segment * SIDES * 6);
     const next = this.points[Math.min(segment + 1, this.points.length - 1)];
     this.head.position.lerpVectors(this.points[segment], next, at - segment);
+    if (next !== this.points[segment]) face(this.head, this.points[segment], next);
   }
 
   dispose() {
     this.tube.geometry.dispose();
   }
+}
+
+function face(ball: Mesh, from: Vector3, to: Vector3) {
+  (ball.userData.out as Vector2).set(to.x - from.x, to.y - from.y).normalize();
 }
 
 /** Samples an SVG path evenly and splits it where it moves or turns sharply. */
@@ -98,6 +134,97 @@ function split(d: string, spacing: number, centre: { x: number; y: number }) {
   return runs.filter((points) => points.length > 1);
 }
 
+function heatOf(tube: SVGGElement, centre: { x: number; y: number }): Heat {
+  const gradient = tube.querySelector("linearGradient");
+  const at = (name: string) => Number(gradient?.getAttribute(name));
+  const from = new Vector2(at("x1") - centre.x, centre.y - at("y1"));
+  const along = new Vector2(at("x2") - centre.x, centre.y - at("y2")).sub(from);
+  return { from, along: along.divideScalar(along.lengthSq()), rim: Number(tube.dataset.rim) };
+}
+
+/**
+ * Heated titanium: the drawing's layers, worked out for each point of a tube.
+ *
+ * They glow with their own colour, so the tube matches the SVG it replaces. Only
+ * the white line is a reflection, of the light in `studio`.
+ */
+function titanium() {
+  // Position and scale in the twin.
+  const place = uniform(new Vector3()).onObjectUpdate(({ object }, self) => {
+    if (object) self.value.set(object.position.x, object.position.y, object.scale.x);
+    return undefined;
+  });
+  const strength = uniform(0).onObjectUpdate(({ object }, self) => {
+    if (object) self.value = object.userData.rim as number;
+    return undefined;
+  });
+  const own = (key: "from" | "along" | "out") =>
+    uniform(new Vector2()).onObjectUpdate(({ object }, self) => {
+      if (object) self.value.copy(object.userData[key] as Vector2);
+      return undefined;
+    });
+  const base = uniform(new Color());
+  const rim = uniform(new Color());
+  const body = STOPS.map(() => uniform(new Color()));
+  const bright = STOPS.map(() => uniform(new Color()));
+
+  const along = positionLocal.xy.mul(place.z).add(place.xy).sub(own("from")).dot(own("along"));
+  // Runs 0 to 1 and back again, like spreadMethod="reflect". The 8 keeps the
+  // remainder clear of negative numbers.
+  const t = along.add(8).mod(2).sub(1).abs().oneMinus();
+  const ramp = (colours: typeof body) =>
+    colours
+      .slice(1)
+      .reduce(
+        (colour, next, i) =>
+          mix(colour, next, t.sub(STOPS[i]).div(STOPS[i + 1] - STOPS[i]).clamp()),
+        colours[0].rgb
+      );
+
+  // Where this point sits across the tube, in the drawing's sixteenths.
+  const across = normalView.xy;
+  const out = own("out");
+  // Zero on a ball, as `out` is on a tube, so one of the two is the direction.
+  const runs = transformNormalToView(attribute<"vec3">("runs", "vec3").add(vec3(out, 0))).xy;
+  const way = runs.div(runs.length().max(0.0001));
+  const layer = (offset: number, width: number, blur = 1.8) => {
+    const centre = vec2(-offset, offset);
+    const gap = across.mul(8).sub(centre);
+    const onTube = gap.dot(vec2(way.y.negate(), way.x)).abs();
+    // On a ball the layer carries on from the tube, then ends in a round cap.
+    const start = centre.sub(way.mul(centre.dot(way).min(0)));
+    const past = across.mul(8).sub(start);
+    const onBall = past.sub(way.mul(past.dot(way).min(0))).length();
+    const distance = mix(onTube, onBall, out.length());
+    return smoothstep(width / 2 - blur, width / 2 + blur, distance).oneMinus();
+  };
+
+  const material = new MeshPhysicalMaterial({
+    color: 0x000000,
+    roughness: 0.6,
+    specularIntensity: 0.3,
+    clearcoat: 1,
+    clearcoatRoughness: 0.15,
+  }) as MeshPhysicalMaterial & { emissiveNode: unknown; clearcoatNode: unknown };
+  // The white line fades past the end of a tube. A whole ball would curl it.
+  material.clearcoatNode = smoothstep(0, 0.4, across.dot(way).mul(out.length())).oneMinus();
+  const metal = mix(mix(base, ramp(body), layer(0.8, 9.5)), ramp(bright), layer(1.4, 5));
+  material.emissiveNode = mix(metal, rim, layer(-3.9, 0.7, 0.6).mul(strength));
+
+  /** Takes the colours of the current theme from the stylesheet. */
+  const paint = () => {
+    const style = getComputedStyle(document.documentElement);
+    const set = (colour: { value: Color }, name: string) =>
+      colour.value.set(style.getPropertyValue(name).trim());
+    set(base, "--t0");
+    set(rim, "--hl2");
+    body.forEach((colour, i) => set(colour, `--a${i}`));
+    bright.forEach((colour, i) => set(colour, `--b${i}`));
+  };
+  paint();
+  return { material, paint };
+}
+
 /** The 3D twin of one <svg data-stage>. */
 class Twin {
   readonly group = new Group();
@@ -117,8 +244,9 @@ class Twin {
     this.runs = [...svg.querySelectorAll<SVGGElement>("[data-tube]")].flatMap((tube) => {
       const radius = Number(tube.dataset.tube) / 2;
       const d = tube.querySelector("path")?.getAttribute("d") ?? "";
+      const heat = heatOf(tube, centre);
       return split(d, radius * 0.18, centre).map(
-        (points) => new Run(points, radius, ball, material)
+        (points) => new Run(points, radius, ball, material, heat)
       );
     });
     this.group.add(...this.runs.map((run) => run.group));
@@ -184,54 +312,31 @@ class Twin {
 }
 
 /**
- * Lights that reproduce the drawing's highlights on a real tube.
+ * The light that reproduces the drawing's white line on a real tube.
  *
- * The drawing offsets its bright line diagonally by a fixed amount, whatever way
- * the tube runs. On a round tube the reflections that do that lie on a circle
- * which touches the line of sight, so each line is a ring light, tilted off
- * centre by its own angular radius. The ring is open where it meets the line of
- * sight; closed, it would draw a second line down the middle of every tube.
+ * The drawing offsets that line diagonally by a fixed amount, whatever way the
+ * tube runs. On a round tube the reflections that do that lie on a circle which
+ * touches the line of sight, so the light is a ring, tilted off centre by its own
+ * angular radius. The ring is open where it meets the line of sight; closed, it
+ * would draw a second line down the middle of every tube.
  */
 function studio(renderer: WebGPURenderer) {
   const room = new Scene();
-  const ring = (offset: number, thickness: number, level: number, colour: number) => {
-    // `offset` is how far the line sits from the middle, in tube radii.
-    const angle = Math.asin(Math.min(1, Math.abs(offset) * Math.SQRT2));
-    const reach = Math.tan(angle) * 10;
-    const material = new MeshBasicMaterial({ color: colour });
-    material.color.multiplyScalar(level);
-    const light = new Mesh(
-      new RingGeometry(
-        reach - thickness / 2,
-        reach + thickness / 2,
-        96,
-        1,
-        GAP,
-        Math.PI * 2 - GAP * 2
-      ),
-      material
-    );
-    const side = (Math.sin(angle) / Math.SQRT2) * Math.sign(offset) * 10;
-    light.position.set(side, -side, Math.cos(angle) * 10);
-    light.lookAt(0, 0, 0);
-    light.updateMatrixWorld();
-    const sight = light.worldToLocal(new Vector3(0, 0, 10));
-    light.rotateZ(Math.atan2(sight.y, sight.x));
-    room.add(light);
-  };
-  ring(-2.7 / 8, 2.6, 24, 0xffffff);
-  ring(3.9 / 8, 1.4, 5, 0xbfcbd3);
-
-  // A light from the front gives the body its round shading. It fades to black
-  // at the rim, so its own reflection has no edge.
-  const disc = new CircleGeometry(13, 64);
-  const shade = new Float32Array(disc.attributes.position.count * 3);
-  shade.set([1.5, 1.65, 1.75]); // The first vertex is the centre.
-  disc.setAttribute("color", new BufferAttribute(shade, 3));
-  const front = new Mesh(disc, new MeshBasicMaterial({ vertexColors: true }));
-  front.position.set(-3, 3, 12);
-  front.lookAt(0, 0, 0);
-  room.add(front);
+  // How far the line sits from the middle, in tube radii.
+  const angle = Math.asin((2.7 / 8) * Math.SQRT2);
+  const reach = Math.tan(angle) * 10;
+  const light = new Mesh(
+    new RingGeometry(reach - 1.3, reach + 1.3, 96, 1, GAP, Math.PI * 2 - GAP * 2),
+    new MeshBasicMaterial()
+  );
+  light.material.color.setScalar(24);
+  const side = (Math.sin(angle) / Math.SQRT2) * 10;
+  light.position.set(-side, side, Math.cos(angle) * 10);
+  light.lookAt(0, 0, 0);
+  light.updateMatrixWorld();
+  const sight = light.worldToLocal(new Vector3(0, 0, 10));
+  light.rotateZ(Math.atan2(sight.y, sight.x));
+  room.add(light);
 
   const generator = new PMREMGenerator(renderer);
   const { texture } = generator.fromScene(room, 0.01);
@@ -251,13 +356,9 @@ export async function mountStage(container: HTMLElement) {
   camera.position.z = 3000;
 
   const ball = new SphereGeometry(1, SIDES, SIDES / 2);
-  const material = new MeshPhysicalMaterial({
-    color: 0x171e23,
-    roughness: 0.6,
-    specularIntensity: 0.3,
-    clearcoat: 1,
-    clearcoatRoughness: 0.15,
-  });
+  const none = new Float32Array(ball.attributes.position.array.length);
+  ball.setAttribute("runs", new Float32BufferAttribute(none, 3));
+  const { material, paint } = titanium();
 
   const root = document.documentElement;
   const canvas = renderer.domElement;
@@ -345,6 +446,7 @@ export async function mountStage(container: HTMLElement) {
     removeEventListener("resize", resize);
     removeEventListener("pointermove", point);
     content.disconnect();
+    theme.disconnect();
     canvas.remove();
     twins.forEach((twin) => twin.dispose());
     ball.dispose();
@@ -366,6 +468,11 @@ export async function mountStage(container: HTMLElement) {
   // Navigation, menus and filters all change the height of the page.
   const content = new ResizeObserver(schedule);
   content.observe(document.body);
+  const theme = new MutationObserver(() => {
+    paint();
+    schedule();
+  });
+  theme.observe(root, { attributeFilter: ["data-theme"] });
   renderer.onDeviceLost = stop;
 
   resize();
