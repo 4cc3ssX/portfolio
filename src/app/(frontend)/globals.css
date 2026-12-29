@@ -1363,7 +1363,7 @@
     view-timeline: --article;
     view-timeline-inset: 50%;
   }
-  .prog {
+  body:has(.sheet) .prog {
     display: block;
   }
   .prog > span {

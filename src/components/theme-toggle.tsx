@@ -1,5 +1,8 @@
 "use client";
 
+import { useLayoutEffect } from "react";
+import { applyTheme } from "@/lib/theme";
+
 const SUN =
   "M11 7A4 4 0 1 0 11 15A4 4 0 1 0 11 7M11 1.5V3M11 19V20.5M1.5 11H3M19 11H20.5M4.3 4.3L5.3 5.3M16.7 16.7L17.7 17.7M4.3 17.7L5.3 16.7M16.7 5.3L17.7 4.3";
 const MOON = "M18.5 13.2A8 8 0 1 1 8.8 3.5A6.3 6.3 0 0 0 18.5 13.2Z";
@@ -17,6 +20,12 @@ function toggle() {
 
 /** Both icons are in the page and CSS shows one, so there is no state to hydrate. */
 export function ThemeToggle() {
+  // Next builds the page for a missing article in the browser, where the
+  // layout's <head> script doesn't run.
+  useLayoutEffect(() => {
+    if (!document.documentElement.dataset.theme) applyTheme();
+  }, []);
+
   return (
     <button
       type="button"
