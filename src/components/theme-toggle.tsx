@@ -20,18 +20,17 @@ function toggle() {
 
 /** Both icons are in the page and CSS shows one, so there is no state to hydrate. */
 export function ThemeToggle() {
-  // Next builds the page for a missing article in the browser, where the
-  // layout's <head> script doesn't run.
   useLayoutEffect(() => {
+    // Next builds the page for a missing article in the browser, where the
+    // layout's <head> script doesn't run.
     if (!document.documentElement.dataset.theme) applyTheme();
+    const device = matchMedia("(prefers-color-scheme: dark)");
+    device.addEventListener("change", applyTheme);
+    return () => device.removeEventListener("change", applyTheme);
   }, []);
 
   return (
-    <button
-      type="button"
-      className="btn ghost size-12 flex-none px-0! desk:mr-2.5"
-      onClick={toggle}
-    >
+    <button type="button" className="ib" onClick={toggle}>
       {[
         ["Switch to dark mode", MOON, "dark:hidden"],
         ["Switch to light mode", SUN, "hidden dark:block"],
@@ -46,7 +45,7 @@ export function ThemeToggle() {
           viewBox="0 0 22 22"
           fill="none"
           stroke="currentColor"
-          strokeWidth="2.2"
+          strokeWidth="1.6"
           strokeLinecap="round"
           strokeLinejoin="round"
         >

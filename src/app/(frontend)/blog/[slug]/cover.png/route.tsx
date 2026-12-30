@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { coverFor } from "@/components/cover";
+import { articleFor } from "@/components/drawing";
 import site from "@/content/site.json";
 import { card } from "@/lib/og";
 import { getPosts, minutes } from "@/lib/posts";
@@ -20,8 +20,6 @@ export async function GET(_: Request, { params }: { params: Promise<{ slug: stri
   return card({
     title: post.title,
     note: `${site.name}, ${minutes(post)} min read`,
-    tubes: coverFor(slug).tubes,
-    // Artwork at under half size on the right, clear of the title.
-    viewBox: "-860 -190 1486 780",
+    drawing: articleFor(slug).drawing,
   });
 }

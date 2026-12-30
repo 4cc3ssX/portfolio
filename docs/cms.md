@@ -64,7 +64,7 @@ Some headings and paragraphs get special styling without extra markup: the first
 paragraph is set larger, and a `## Recap` heading with its list becomes a box. In
 code blocks, `title="example.ts"` adds a caption and `/400/` highlights text.
 
-The `coverImage` field is not shown. Artwork comes from `src/content/covers.json`.
+The `coverImage` field is not shown. Drawings come from `src/content/articles.json`.
 
 ## Publishing
 

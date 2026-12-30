@@ -1,4 +1,4 @@
-import covers from "@/content/covers.json";
+import { articleFor } from "@/components/drawing";
 import site from "@/content/site.json";
 import { card, size } from "@/lib/og";
 
@@ -10,7 +10,6 @@ export default function Image() {
   return card({
     title: "Writing",
     note: `Notes and tutorials by ${site.name}`,
-    tubes: covers.default.tubes,
-    viewBox: "-860 -190 1486 780",
+    drawing: articleFor("").drawing,
   });
 }

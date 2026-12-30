@@ -32,26 +32,25 @@ export function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div role="status" className="flex flex-col items-start gap-[18px]">
-        <svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true">
-          <circle cx="36" cy="36" r="36" className="fill-fill" />
-          <path
-            d="M22 37L32 47L51 27"
-            fill="none"
-            className="stroke-onfill"
-            strokeWidth="6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
+      <div role="status" className="pop flex flex-col items-start gap-[18px]">
+        <svg
+          width="96"
+          height="96"
+          viewBox="0 0 96 96"
+          fill="none"
+          className="stroke-ink"
+          strokeWidth="2"
+          aria-hidden="true"
+        >
+          <circle className="draw" pathLength={1} cx="48" cy="48" r="46" />
+          <path className="draw" pathLength={1} d="M28 50L42 64L69 34" strokeWidth="5" />
         </svg>
-        <h3 className="text-[38px] leading-[1.1] font-semibold tracking-[-0.035em]">
-          Message sent
-        </h3>
+        <h3 className="text-[40px]">Message sent</h3>
         <p className="wrap-anywhere">
           Thanks, {message.name}. I’ll reply to {message.email}.
         </p>
         <form action={() => act(null)}>
-          <button className="btn ghost">Write another message</button>
+          <button className="bt o">Write another message</button>
         </form>
       </div>
     );
@@ -72,8 +71,8 @@ export function ContactForm() {
     );
 
   return (
-    <form action={act} noValidate className="flex flex-col gap-6">
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] gap-[22px]">
+    <form action={act} noValidate className="flex flex-col gap-5">
+      <div className="grid gap-[18px] min-[1100px]:grid-cols-2">
         <div className="field">
           <label htmlFor="contact-name">Name</label>
           <input {...field("name")} type="text" autoComplete="name" />
@@ -86,7 +85,7 @@ export function ContactForm() {
         </div>
       </div>
       <fieldset className="min-w-0">
-        <legend className="mb-2.5 font-semibold">What is it about?</legend>
+        <legend className="mb-2.5">What is it about?</legend>
         <div className="flex flex-wrap gap-2">
           {TOPICS.map((topic) => (
             <label key={topic} className="topic">
@@ -95,7 +94,7 @@ export function ContactForm() {
                 name="topic"
                 value={topic}
                 defaultChecked={message.topic === topic}
-                className="size-[18px] accent-fill"
+                className="size-[17px] accent-ink"
               />
               {topic}
             </label>
@@ -104,7 +103,7 @@ export function ContactForm() {
       </fieldset>
       <div className="field">
         <label htmlFor="contact-text">Message</label>
-        <textarea {...field("text")} rows={6} className="block resize-y" />
+        <textarea {...field("text")} rows={5} className="block resize-y" />
         {problem("text")}
       </div>
       <div aria-hidden="true" className="absolute left-[-9999px]">
@@ -120,8 +119,8 @@ export function ContactForm() {
           .
         </p>
       )}
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-3.5">
-        <button className="btn dark big" disabled={pending}>
+      <div className="flex flex-wrap items-center gap-x-[22px] gap-y-3.5">
+        <button className="bt" disabled={pending}>
           {pending ? "Sending" : "Send message"}
         </button>
         <BangkokTime />

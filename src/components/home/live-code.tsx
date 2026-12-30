@@ -28,29 +28,33 @@ export function LiveCode() {
 
   return (
     <>
-      <div
-        role="img"
-        aria-label={code ? `Current one-time code: ${code}` : "One-time code"}
-        className="flex gap-[clamp(4px,0.6vw,9px)]"
-      >
-        {Array.from({ length: 6 }, (_, i) => (
-          <span key={i} className="digit">
-            {code[i]}
-          </span>
-        ))}
+      <div className="@container">
+        <div
+          role="img"
+          aria-label={code ? `Current one-time code: ${code}` : "One-time code"}
+          className="digits"
+        >
+          {Array.from({ length: 6 }, (_, i) => (
+            <span key={i}>
+              <span style={{ transform: `translateY(-${code[i] ?? 0}0%)` }}>
+                {Array.from({ length: 10 }, (_, digit) => (
+                  <i key={digit}>{digit}</i>
+                ))}
+              </span>
+            </span>
+          ))}
+        </div>
       </div>
-      <div aria-hidden="true" className="h-2 overflow-hidden rounded bg-line">
-        <div className="h-2 rounded bg-fill" style={{ width: `${(left / 30) * 100}%` }} />
+      <div aria-hidden="true" className="ticks">
+        <span style={{ width: `${(left / 30) * 100}%` }} />
       </div>
-      <div className="flex flex-wrap justify-between gap-x-6 gap-y-1 text-base text-sub">
-        <p className="max-w-[25em] text-pretty">
+      <div className="justify-between gap-5 text-base desk:flex">
+        <p className="max-w-[24em]">
           Add the key{" "}
-          <span className="font-semibold whitespace-nowrap text-ink">
-            {SECRET.match(/.{4}/g)?.join(" ")}
-          </span>{" "}
-          to any authenticator app. It will show these same six digits.
+          <b className="font-bold whitespace-nowrap">{SECRET.match(/.{4}/g)?.join(" ")}</b> to any
+          authenticator app. It will show these same six digits.
         </p>
-        <p className="whitespace-nowrap tabular-nums">New code in {left} s</p>
+        <p className="whitespace-nowrap tabular-nums max-desk:mt-2">New code in {left} s</p>
       </div>
     </>
   );
@@ -59,7 +63,7 @@ export function LiveCode() {
 export function CopyInstall({ command }: { command: string }) {
   const [copied, copy] = useCopy();
   return (
-    <button type="button" className="btn dark" onClick={() => copy(command)}>
+    <button type="button" className="bt" onClick={() => copy(command)}>
       {copied ? "Copied" : "Copy install command"}
     </button>
   );

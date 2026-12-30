@@ -1,69 +1,126 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { STOPS, sweep } from "./heat";
+import type { DrawingData } from "@/components/drawing";
+import { WORD } from "@/components/logo";
 
 export const size = { width: 1200, height: 630 };
 
-// The light theme of globals.css, which next/og cannot read.
-const HEAT = {
-  a: ["#1B3FDB", "#1B3FDB", "#1B3FDB", "#1B3FDB"],
-  b: ["#5E83FF", "#5E83FF", "#5E83FF", "#5E83FF"],
-};
+// The colours of globals.css, which next/og cannot read.
+const INK = "#0A0A0A";
+const PAPER = "#FFFFFF";
 
-const gradient = (name: "a" | "b", box: string) => {
-  const { x1, y1, x2, y2 } = sweep(box);
-  const stops = STOPS.map((at, i) => `<stop offset="${at}" stop-color="${HEAT[name][i]}"/>`);
-  return `<linearGradient id="heat-${name}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${stops.join("")}</linearGradient>`;
-};
+/** Where the drawing sits on the graph paper, and how much it is enlarged. */
+const ART = { x: 766, y: 220, scale: 1.45 };
 
-/** The same layers as <Tube>, as a string: next/og takes images, not live SVG. */
-const tube = ({ d, width }: { d: string; width: number }, i: number) => {
-  const u = width / 16;
-  const layer = (offset: number, colour: string, stroke: number) =>
-    `<path d="${d}" transform="translate(${offset * u} ${offset * u})" stroke="${colour}" stroke-width="${stroke * u}"/>`;
-  const blur = (id: string, amount: number) =>
-    `<filter id="${id}${i}" filterUnits="userSpaceOnUse" x="-2000" y="-2000" width="5000" height="5000"><feGaussianBlur stdDeviation="${amount * u}"/></filter>`;
-  return `${blur("a", 0.9)}${blur("b", 0.32)}${layer(0, "#08156B", 16)}<g filter="url(#a${i})">${layer(-0.8, "url(#heat-a)", 9.5)}${layer(-1.4, "url(#heat-b)", 5)}</g><g filter="url(#b${i})">${layer(-2.7, "#FFFFFF", 1.5)}${layer(3.9, "#6574B9", 0.7)}</g>`;
-};
+const font = (file: string) => readFile(join(process.cwd(), "src/assets", file));
+
+/** Everything but the words: next/og takes images, not live SVG with text. */
+const sheet = ({ boxes, lines }: DrawingData) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" fill="none" stroke="${INK}">
+<defs><pattern id="g" x="720" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 .5H24M.5 0V24" stroke="#F0F0F0"/></pattern></defs>
+<path d="M0 0H1200V630H0Z" fill="${PAPER}" stroke="none"/><path d="M720 0H1200V630H720Z" fill="url(#g)" stroke="none"/><path d="M720 0V630" stroke="#BDBDBD"/>
+<path d="M69 61V69M219 61V80" stroke-opacity=".5"/><path d="M69 61H219M65 65L73 57M215 65L223 57" stroke-width="1.4"/>
+<path transform="translate(64 113.5) scale(2.2713)" d="${WORD}" fill="${INK}" stroke="none"/>
+<path d="M0 602H1200M-8 610L8 594M1192 610L1208 594" stroke-width="2"/>
+<g transform="translate(${ART.x} ${ART.y}) scale(${ART.scale})">${boxes
+    .map(
+      ({ x, y, w, h, on }) =>
+        `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${on ? INK : PAPER}"/>`
+    )
+    .join(
+      ""
+    )}${lines.map(({ d, width = 1 }) => `<path d="${d}" stroke-width="${width}"/>`).join("")}</g></svg>`;
 
 interface Card {
   title: string;
   note: string;
-  tubes: { d: string; width: number }[];
-  /** Crops the artwork to a 1200 by 630 frame. */
-  viewBox: string;
-  /** The box the artwork was drawn in, which its colours spread over. */
-  box?: string;
+  drawing: DrawingData;
 }
 
-export async function card({ title, note, tubes, viewBox, box = "0 0 640 400" }: Card) {
-  const font = await readFile(join(process.cwd(), "src/assets/onest-600.ttf"));
-  const art = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="${viewBox}" fill="none" stroke-linecap="round" stroke-linejoin="round">${gradient("a", box)}${gradient("b", box)}${tubes.map(tube).join("")}</svg>`;
+/** A share image, laid out like the brand kit's link preview. */
+export async function card({ title, note, drawing }: Card) {
+  const [regular, semibold, mono] = await Promise.all([
+    font("Geist-Regular.ttf"),
+    font("Geist-SemiBold.ttf"),
+    font("GeistMono-Regular.ttf"),
+  ]);
+  const width = 300;
   return new ImageResponse(
-    <div style={{ display: "flex", width: "100%", height: "100%", background: "#DAE1EE" }}>
+    <div style={{ display: "flex", width: "100%", height: "100%", fontFamily: "Geist" }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         alt=""
         width={1200}
         height={630}
         style={{ position: "absolute", top: 0, left: 0 }}
-        src={`data:image/svg+xml;base64,${Buffer.from(art).toString("base64")}`}
+        src={`data:image/svg+xml;base64,${Buffer.from(sheet(drawing)).toString("base64")}`}
       />
+      {drawing.texts.map(({ x, y, text, anchor = "start", on }) => (
+        <div
+          key={`${x} ${y}`}
+          style={{
+            position: "absolute",
+            display: "flex",
+            justifyContent: { start: "flex-start", middle: "center", end: "flex-end" }[anchor],
+            width,
+            left: ART.x + x * ART.scale - { start: 0, middle: width / 2, end: width }[anchor]!,
+            top: ART.y + (y - 15) * ART.scale,
+            fontFamily: "Geist Mono",
+            fontSize: 15 * ART.scale,
+            lineHeight: 1.3,
+            color: on ? PAPER : INK,
+          }}
+        >
+          {text}
+        </div>
+      ))}
       <div
         style={{
+          position: "absolute",
+          top: 566,
+          left: 540,
+          width: 120,
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          width: 660,
-          padding: "64px 0 60px 72px",
-          color: "#0E1638",
+          justifyContent: "center",
+          fontFamily: "Geist Mono",
+          fontSize: 22,
         }}
       >
-        <div style={{ fontSize: 62, lineHeight: 1.08, letterSpacing: "-0.04em" }}>{title}</div>
-        <div style={{ fontSize: 28, color: "#323B5E" }}>{note}</div>
+        1200
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          left: 66,
+          bottom: 92,
+          width: 630,
+          display: "flex",
+          flexDirection: "column",
+          color: INK,
+        }}
+      >
+        <div
+          style={{
+            fontSize: title.length > 30 ? 56 : 80,
+            fontWeight: 600,
+            lineHeight: 1.04,
+            letterSpacing: "-0.055em",
+            textWrap: "balance",
+          }}
+        >
+          {title}
+        </div>
+        <div style={{ marginTop: 22, fontSize: 28, color: "#5B5B5B" }}>{note}</div>
       </div>
     </div>,
-    { ...size, fonts: [{ name: "Onest", data: font, weight: 600 }] }
+    {
+      ...size,
+      fonts: [
+        { name: "Geist", data: regular, weight: 400 },
+        { name: "Geist", data: semibold, weight: 600 },
+        { name: "Geist Mono", data: mono, weight: 400 },
+      ],
+    }
   );
 }

@@ -1,30 +1,28 @@
 import site from "@/content/site.json";
+import { Marks } from "../marks";
 
 export function About() {
   const { heading, body, facts } = site.about;
   return (
-    <section
-      id="about"
-      className="wrap grid items-end gap-x-20 gap-y-10 pt-[170px] desk:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] desk:pt-[220px]"
-    >
-      <div className="flex flex-col gap-[26px]">
-        <h2 className="text-[clamp(34px,3.9vw,56px)] leading-[1.1] font-semibold tracking-[-0.04em] text-pretty">
-          {heading}
-        </h2>
-        {body.map((text) => (
-          <p key={text} className="max-w-[34em] text-xl leading-normal text-pretty">
-            {text}
-          </p>
-        ))}
+    <section id="about" className="row">
+      <div className="w2 px-(--pad) py-11 desk:py-[68px] desk:pr-10">
+        <h2 className="reveal">{heading}</h2>
+        <p className="mt-4 max-w-[540px] desk:mt-[22px] desk:text-[19px]">{body}</p>
       </div>
-      <dl>
+      <dl className="w2 grid grid-cols-2 border-line max-desk:border-t desk:border-l">
         {facts.map(({ label, value }) => (
-          <div key={label} className="fact">
-            <dt>{label}</dt>
-            <dd>{value}</dd>
+          <div
+            key={label}
+            className="flex min-h-28 flex-col justify-end border-line px-(--pad) py-5 desk:py-7 even:border-l nth-[-n+2]:border-b"
+          >
+            <dt className="text-sub">{label}</dt>
+            <dd className="text-[19px] leading-tight desk:text-[22px] desk:leading-tight font-semibold tracking-[-0.02em]">
+              {value}
+            </dd>
           </div>
         ))}
       </dl>
+      <Marks at={[0, 50, 75, 100]} />
     </section>
   );
 }

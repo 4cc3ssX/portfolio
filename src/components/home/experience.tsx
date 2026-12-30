@@ -1,64 +1,56 @@
 import jobs from "@/content/experience.json";
 import { range, timeline } from "@/lib/timeline";
-import { Tube } from "../tube";
+import { Marks } from "../marks";
 
 export function Experience() {
   const { jobs: bars, years } = timeline(jobs);
   return (
-    <section id="experience" className="sec">
-      <svg
-        className="rib rib-experience"
-        data-stage="grow"
-        width="1440"
-        height="4260"
-        viewBox="0 0 1440 4260"
-        aria-hidden="true"
-      >
-        <Tube
-          d="M2400 40H1240A170 170 0 0 0 1070 210V3891A170 170 0 0 0 1240 4061H2400"
-          width={89.6}
-          rim={0.55}
-        />
-      </svg>
-      <div className="wrap relative">
-        <h2 className="h2">Where I’ve worked</h2>
-        <div className="gl card reveal mt-10 rounded-[40px] desk:pt-[26px] desk:pb-7">
-          <ol>
-            {bars.map((job) => (
-              <li key={job.company} className="job">
-                <div className="leading-[1.3]">
-                  <h3 className="text-[19px] font-semibold">
-                    {job.url ? (
-                      <a href={job.url} className="underline decoration-1 underline-offset-4">
-                        {job.company}
-                      </a>
-                    ) : (
-                      job.company
-                    )}
-                  </h3>
-                  <p className="text-base">{job.position}</p>
-                </div>
-                <div className="bar" aria-hidden="true">
-                  <span data-now={!job.end} style={{ left: job.left, width: job.width }} />
-                </div>
-                <p className="text-right text-base tabular-nums">{range(job)}</p>
-              </li>
-            ))}
-          </ol>
-          <div
-            aria-hidden="true"
-            className="hidden grid-cols-[260px_minmax(0,1fr)_180px] gap-6 pt-3 text-[15px] desk:grid"
-          >
-            <div className="relative col-start-2 h-6">
-              {years.map(({ year, left }) => (
-                <span key={year} className="absolute -translate-x-1/2" style={{ left }}>
-                  {year}
-                </span>
-              ))}
-            </div>
-          </div>
+    <section
+      id="experience"
+      className="relative border-b border-line px-(--pad) pt-11 pb-[18px] desk:pt-[72px] desk:pb-9"
+    >
+      <h2 className="reveal">Where I’ve worked, to scale</h2>
+      <div className="relative mt-[26px] pt-[34px] desk:mt-10">
+        <div aria-hidden="true" className="years">
+          {years.map(({ year, left }) => (
+            <span key={year} className="mono text-sub" style={{ left }}>
+              {/* No room for the year that has just begun. */}
+              {parseFloat(left) < 94 && year}
+            </span>
+          ))}
         </div>
+        <ol className="relative">
+          {bars.map((job) => (
+            <li key={job.company} className="job">
+              <h3 className="text-[19px] leading-[1.2] tracking-[-0.02em]">
+                {job.url ? (
+                  <a href={job.url} className="underline decoration-1 underline-offset-4">
+                    {job.company}
+                  </a>
+                ) : (
+                  job.company
+                )}
+              </h3>
+              <p className="role text-base text-sub">{job.position}</p>
+              <p className="sr-only">{range(job)}</p>
+              <div className="track" style={{ "--from": job.left, "--to": job.right } as object}>
+                <div
+                  aria-hidden="true"
+                  className="bar"
+                  style={{ left: job.left, width: job.width }}
+                >
+                  <span className={job.end ? "hatch" : "solid"} />
+                  <span className="dim" />
+                </div>
+                <p className="mono length" data-side={parseFloat(job.left) > 15 ? "left" : "right"}>
+                  {job.months} months
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
+      <Marks at={[0, 100]} />
     </section>
   );
 }

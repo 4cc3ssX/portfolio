@@ -149,7 +149,7 @@ export interface Post {
   excerpt: string;
   content: string;
   /**
-   * Not shown on the site. Artwork is set per slug in src/content/covers.json.
+   * Not shown on the site. Drawings are set per slug in src/content/articles.json.
    */
   coverImage?: (string | null) | Media;
   author: string | User;

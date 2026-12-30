@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 /** What each question needs: rows of INTENTS, AGENTS and TOOLS. */
 const QUESTIONS = [
@@ -43,10 +43,6 @@ const TOOLS = [
     icon: "M4 6H20M4 12H20M4 18H13",
   },
 ];
-const ASK_ICON =
-  "M5 5H19A2 2 0 0 1 21 7V15A2 2 0 0 1 19 17H11L6 21V17H5A2 2 0 0 1 3 15V7A2 2 0 0 1 5 5Z";
-const SPLIT_ICON = "M3 12H9M9 12C14 12 12 5 18 5H21M9 12C14 12 12 19 18 19H21";
-
 /** From one row to another. */
 type Wire = [from: number, to: number];
 /** The intent box fills its column, so its wires meet at the middle row. */
@@ -61,63 +57,30 @@ const centre = (row: number) => 50 + row * 100;
 const across = ([a, b]: Wire) => `M0 ${centre(a)}C50 ${centre(a)} 50 ${centre(b)} 100 ${centre(b)}`;
 const down = ([a, b]: Wire) => `M${centre(a)} 0C${centre(a)} 50 ${centre(b)} 50 ${centre(b)} 100`;
 
-function Icon({ d }: { d: string }) {
+/** The wires between two steps. They run down the page on a phone. */
+function Wires({ step, all, on }: { step: number; all: Wire[]; on: Wire[] }) {
   return (
-    <span className="nico">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d={d} />
+    <div data-step={step} aria-hidden="true">
+      <svg className="wire across" viewBox="0 0 100 300" preserveAspectRatio="none">
+        <path d={all.map(across).join("")} />
+        <path className="trace" pathLength={1} d={on.map(across).join("")} />
       </svg>
-    </span>
-  );
-}
-
-/**
- * The wires between two columns. They run down the page on a phone, where the
- * questions are stacked, so step 1 is a single line there.
- */
-function Link({ step, all, on, label }: { step: number; all: Wire[]; on: Wire[]; label?: string }) {
-  return (
-    <div className="link" data-step={step} aria-hidden="true">
-      {[
-        { way: "across", box: "0 0 100 300", draw: across },
-        {
-          way: "down",
-          box: "0 0 300 100",
-          draw: (wire: Wire) => down(step === 1 ? [MIDDLE, MIDDLE] : wire),
-        },
-      ].map(({ way, box, draw }) => (
-        <Fragment key={way}>
-          <svg className={way} viewBox={box} preserveAspectRatio="none">
-            <path d={all.map(draw).join("")} />
-          </svg>
-          <svg className={`${way} trace`} viewBox={box} preserveAspectRatio="none">
-            <path d={on.map(draw).join("")} />
-          </svg>
-        </Fragment>
-      ))}
-      {on.map(([from, to]) => (
-        <span
-          key={to}
-          className="dot"
-          style={
-            {
-              "--from": `${centre(from) / 3}%`,
-              "--to": `${centre(to) / 3}%`,
-            } as object
-          }
-        />
-      ))}
-      {label && <span className="edge">{label}</span>}
+      <svg className="wire down" viewBox="0 0 300 100" preserveAspectRatio="none">
+        <path d={all.map(down).join("")} />
+        <path className="trace" pathLength={1} d={on.map(down).join("")} />
+      </svg>
     </div>
   );
 }
 
 function Boxes({ step, items, on }: { step: number; items: typeof AGENTS; on: number[] }) {
   return (
-    <ul className="nodes row" aria-label={step === 2 ? "Agents" : "CRM tools"}>
+    <ul className="nodes">
       {items.map(({ name, job, icon }, i) => (
         <li key={name} className="node" data-step={step} data-on={on.includes(i)}>
-          <Icon d={icon} />
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d={icon} />
+          </svg>
           <span>
             <span className="block font-semibold">{name}</span>
             <span className="hint">{job}</span>
@@ -146,15 +109,15 @@ export function ChatDemo() {
   }, [picked]);
 
   return (
-    <div className="flow">
-      <div>
-        <p className="step">Question</p>
-        <div className="nodes" role="group" aria-label="Example questions">
+    <div className="flow" data-run={run % 2}>
+      <div className="step">
+        <p>Question</p>
+        <div className="nodes" role="group" aria-label="Pick a question">
           {QUESTIONS.map(({ text }, i) => (
             <button
               key={text}
               type="button"
-              className="node first"
+              className="node"
               aria-pressed={asked === i}
               onClick={() => {
                 setAsked(i);
@@ -162,54 +125,34 @@ export function ChatDemo() {
                 setPicked(true);
               }}
             >
-              <Icon d={ASK_ICON} />
-              <span className="font-semibold">{text}</span>
+              {text}
             </button>
           ))}
         </div>
       </div>
-      {/* A new key restarts the animations. The buttons stay, so they keep focus. */}
-      <Fragment key={run}>
-        <Link step={1} all={ROWS.map((row) => [row, MIDDLE])} on={[[asked, MIDDLE]]} />
-        <div>
-          <p className="step">Intent</p>
-          <div className="nodes">
-            <div className="node intent" data-step={1} data-on="true">
-              <div className="flex items-center gap-3">
-                <Icon d={SPLIT_ICON} />
-                <span className="font-semibold">What do they need?</span>
-              </div>
-              <ul className="flex flex-col gap-1.5">
-                {INTENTS.map((name, i) => (
-                  <li key={name} className="opt" data-on={intent === i}>
-                    {name}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+      <Wires step={1} all={ROWS.map((row) => [row, MIDDLE])} on={[[asked, MIDDLE]]} />
+      <div className="step">
+        <p>Intent</p>
+        <div className="nodes">
+          <ul className="node intents">
+            {INTENTS.map((name, i) => (
+              <li key={name} className="option" data-step={1} data-on={intent === i}>
+                {name}
+              </li>
+            ))}
+          </ul>
         </div>
-        <Link
-          step={2}
-          all={ROWS.map((row) => [MIDDLE, row])}
-          on={[[MIDDLE, agent]]}
-          label="Picks an agent"
-        />
-        <div>
-          <p className="step">Agent</p>
-          <Boxes step={2} items={AGENTS} on={[agent]} />
-        </div>
-        <Link
-          step={3}
-          all={AGENT_TOOLS}
-          on={tools.map((tool) => [agent, tool])}
-          label="Uses CRM tools"
-        />
-        <div>
-          <p className="step">CRM tools</p>
-          <Boxes step={3} items={TOOLS} on={tools} />
-        </div>
-      </Fragment>
+      </div>
+      <Wires step={2} all={ROWS.map((row) => [MIDDLE, row])} on={[[MIDDLE, agent]]} />
+      <div className="step">
+        <p>Agent</p>
+        <Boxes step={2} items={AGENTS} on={[agent]} />
+      </div>
+      <Wires step={3} all={AGENT_TOOLS} on={tools.map((tool) => [agent, tool])} />
+      <div className="step">
+        <p>CRM tools</p>
+        <Boxes step={3} items={TOOLS} on={tools} />
+      </div>
       {/* Stays empty until the visitor picks, so the tour is not read out. */}
       <p role="status" className="sr-only">
         {picked &&

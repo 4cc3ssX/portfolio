@@ -6,25 +6,25 @@ export async function Writing() {
   // Four newest, oldest first, so a series reads from its first part.
   const posts = (await getPosts()).slice(0, 4).reverse();
   return (
-    <section
-      id="writing"
-      className="wrap grid gap-x-[60px] gap-y-8 pt-[88px] desk:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] desk:pt-[230px]"
-    >
-      <div className="flex flex-col gap-[18px]">
-        <h2 className="h2">Writing</h2>
-        <p className="max-w-[20em] text-pretty">{site.writing.home}</p>
-        <Link className="btn ghost self-start" href="/blog">
+    <section id="writing" className="row">
+      <div className="c max-desk:pt-11! desk:pt-[84px]! desk:pb-[72px]!">
+        <h2 className="reveal">Writing</h2>
+        <p className="mt-3.5">{site.writing.home}</p>
+        <Link className="bt o mt-[22px]" href="/blog">
           All articles
         </Link>
       </div>
-      <ol>
+      <ol className="w3 border-line max-desk:border-t desk:border-l desk:pt-[72px]">
         {posts.map((post) => (
-          <li key={post.slug}>
-            <Link className="post" href={`/blog/${post.slug}`}>
-              <span className="linked flex-[1_1_300px] text-[22px] leading-[1.35] font-semibold tracking-[-0.02em]">
+          <li key={post.slug} className="border-line not-first:border-t desk:border-t">
+            <Link
+              className="fill block min-h-[120px] px-(--pad) py-[18px] desk:flex desk:min-h-[84px] desk:items-center desk:justify-between desk:gap-[30px] desk:py-0"
+              href={`/blog/${post.slug}`}
+            >
+              <span className="block text-xl leading-[1.3] desk:text-[22px] desk:leading-[1.3] font-semibold tracking-[-0.025em]">
                 {post.title}
               </span>
-              <span className="pt-1 text-base">{postDate(post)}</span>
+              <span className="mono mt-2 block flex-none desk:mt-0">{postDate(post)}</span>
             </Link>
           </li>
         ))}

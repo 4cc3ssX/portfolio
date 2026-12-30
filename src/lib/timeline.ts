@@ -31,6 +31,8 @@ export function timeline<T extends Job>(jobs: T[], now = new Date()) {
         ...job,
         left: percent((start - first) / span),
         width: percent((end - start + 1) / span),
+        right: percent((end - first + 1) / span),
+        months: end - start + 1,
       };
     }),
   };

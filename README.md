@@ -6,7 +6,7 @@ Portfolio and blog. Next.js, Tailwind, three.js on WebGPU, and Payload for blog 
 | --- | --- |
 | Profile, jobs, skills, projects, page copy | JSON files in `src/content/` |
 | Blog posts | `/admin` ([docs/cms.md](docs/cms.md)) |
-| Artwork for a post | `src/content/covers.json`, by post slug. Posts without an entry use `default` |
+| Drawing, status codes and short section names for a post | `src/content/articles.json`, by post slug. Posts without an entry use `default` |
 
 ## Develop
 
