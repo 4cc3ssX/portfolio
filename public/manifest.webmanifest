@@ -1,11 +1,11 @@
 {
   "name": "Ryam - Software Engineer",
   "short_name": "Ryam",
-  "description": "I build pixel-perfect and performant Mobile and Web Apps.",
+  "description": "I’m Ryam, a software engineer in Bangkok. I build pixel-perfect mobile and web apps, and the event-driven systems behind them.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#DAE1EE",
-  "theme_color": "#DAE1EE",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
   "icons": [
     {
       "src": "/images/icon-192.png",
@@ -16,12 +16,6 @@
       "src": "/images/icon-512.png",
       "type": "image/png",
       "sizes": "512x512"
-    },
-    {
-      "src": "/images/icon-192-maskable.png",
-      "type": "image/png",
-      "sizes": "192x192",
-      "purpose": "maskable"
     },
     {
       "src": "/images/icon-512-maskable.png",

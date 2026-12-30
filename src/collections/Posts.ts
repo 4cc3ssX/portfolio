@@ -77,7 +77,8 @@ export const Posts: CollectionConfig = {
       type: "upload",
       relationTo: "media",
       admin: {
-        description: "Not shown on the site. Artwork is set per slug in src/content/covers.json.",
+        description:
+          "Not shown on the site. Drawings are set per slug in src/content/articles.json.",
       },
     },
     {

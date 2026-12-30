@@ -7,19 +7,21 @@ import remarkGfm from "remark-gfm";
 import { buildHeadingId, getTextContent } from "@/lib/headings";
 import { CodeFigure } from "./code-figure";
 
-const PALE = { foreground: "#B4C4FF" };
-const WHITE = { foreground: "#FFFFFF" };
-
-// `tokenColors` is the key rehype-pretty-code looks for, though its types omit it.
+// Ink on paper: only comments and strings step back. The colours are those of
+// globals.css, so one theme does for light and dark. `tokenColors` is the key
+// rehype-pretty-code looks for, though its types omit it.
 const theme = {
-  name: "glass",
-  type: "dark",
-  colors: { "editor.foreground": "#E3E8FA", "editor.background": "#0F1738" },
+  name: "sheet",
+  type: "light",
+  colors: { "editor.foreground": "var(--ink)", "editor.background": "var(--code)" },
   tokenColors: [
-    { scope: ["string", "support.type.property-name"], settings: PALE },
-    { scope: ["keyword", "storage"], settings: WHITE },
-    { scope: ["keyword.operator"], settings: { foreground: "#E3E8FA" } },
-    { scope: ["comment"], settings: { foreground: "#9AA6CE" } },
+    { scope: ["string"], settings: { foreground: "var(--sub)" } },
+    { scope: ["comment"], settings: { foreground: "var(--sub)" } },
+    { scope: ["keyword", "storage"], settings: { fontStyle: "bold" } },
+    {
+      scope: ["keyword.operator", "storage.type.function.arrow", "source.http keyword"],
+      settings: { fontStyle: "" },
+    },
   ],
 } as unknown as Options["theme"];
 
@@ -38,7 +40,7 @@ const components: MDXComponents = {
     Children.toArray(children).some(
       (child) => isValidElement<{ src?: string }>(child) && child.props.src
     ) ? (
-      <div className="mb-[1.25em]">{children}</div>
+      <div>{children}</div>
     ) : (
       <p>{children}</p>
     ),
@@ -67,7 +69,7 @@ const components: MDXComponents = {
     );
   },
   table: ({ children }) => (
-    <div className="overflow-x-auto">
+    <div className="grid-table">
       <table>{children}</table>
     </div>
   ),

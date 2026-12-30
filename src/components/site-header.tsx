@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Wordmark } from "./logo";
+import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 
 const LINKS = [
@@ -15,20 +15,24 @@ const LINKS = [
 
 export function SiteHeader() {
   const path = usePathname();
-  const home = path === "/";
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
   return (
-    <div className="wrap sticky top-0 z-20 pt-4">
-      <header className="gl relative flex flex-wrap items-center gap-x-2 rounded-[34px] py-[9px] pr-[10px] pl-[18px] desk:gap-x-8 desk:pl-7">
-        <Link href="/" aria-label="Ryam, home" className="mr-auto flex min-h-12 items-center max-desk:[&_svg]:w-[88px]">
-          <Wordmark />
+    <header className="top" onKeyDown={(event) => event.key === "Escape" && close()}>
+      <div className="in static! flex h-16 items-center pr-1 pl-(--pad) desk:h-[72px] desk:pr-(--pad)">
+        <Link
+          href="/"
+          aria-label="Ryam, home"
+          className="mr-auto flex min-h-12 items-center"
+          onClick={close}
+        >
+          <Logo />
         </Link>
         <nav
           id="menu"
           aria-label="Main"
-          className={`${open ? "flex" : "hidden"} order-last w-full flex-col gap-x-[30px] pt-1.5 pb-2.5 text-[17px] font-medium desk:order-none desk:flex desk:w-auto desk:flex-row desk:p-0`}
+          className={`menu flex-col desk:flex desk:flex-row desk:gap-[30px] ${open ? "flex" : "hidden"}`}
         >
           {LINKS.map(([label, href]) => (
             <Link key={href} className="nl" href={href} onClick={close}>
@@ -37,32 +41,32 @@ export function SiteHeader() {
           ))}
           <Link
             className="nl"
-            href={home ? "/#writing" : "/blog"}
+            href={path === "/" ? "/#writing" : "/blog"}
             aria-current={path.startsWith("/blog") ? "page" : undefined}
             onClick={close}
           >
             Writing
           </Link>
+          <Link className="nl desk:hidden" href="/#contact" onClick={close}>
+            Contact
+          </Link>
         </nav>
-        <div className="flex gap-1.5">
+        <div className="flex items-center gap-1.5 desk:ml-[38px] desk:gap-[18px]">
           <button
             type="button"
-            className="btn ghost desk:hidden"
+            className="ib border-(--edge)! px-3.5 desk:hidden"
             aria-expanded={open}
             aria-controls="menu"
             onClick={() => setOpen(!open)}
           >
-            Menu
+            {open ? "Close" : "Menu"}
           </button>
           <ThemeToggle />
-          <Link className="btn dark" href="/#contact" onClick={close}>
+          <Link className="bt min-h-11! max-desk:hidden!" href="/#contact" onClick={close}>
             Contact
           </Link>
         </div>
-        <span aria-hidden="true" className="prog">
-          <span />
-        </span>
-      </header>
-    </div>
+      </div>
+    </header>
   );
 }

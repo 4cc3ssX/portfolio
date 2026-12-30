@@ -5,11 +5,11 @@ import { notFound } from "next/navigation";
 import { MDXContent } from "@/components/blog/mdx-content";
 import { Reader } from "@/components/blog/reader";
 import { RefreshRouteOnSave } from "@/components/blog/refresh-route-on-save";
-import { Cover, COVER_BOX, coverFor } from "@/components/cover";
+import { articleFor, Drawing } from "@/components/drawing";
 import { JsonLd } from "@/components/json-ld";
-import { Mark } from "@/components/logo";
+import { LETTER } from "@/components/logo";
+import { Marks } from "@/components/marks";
 import { SiteFooter } from "@/components/site-footer";
-import { Tube } from "@/components/tube";
 import site from "@/content/site.json";
 import { extractHeadings } from "@/lib/headings";
 import { getPost, getPosts, minutes, partsOf, postDate, seriesOf } from "@/lib/posts";
@@ -69,8 +69,12 @@ export default async function ArticlePage({ params }: Props) {
       ] as const)
     : [];
 
-  const cover = coverFor(slug);
-  const wideBox = cover.wideViewBox ?? COVER_BOX;
+  const { codes, contents } = articleFor(slug);
+  const headings = extractHeadings(post.content).map(({ id, title }) => ({
+    id,
+    title: contents?.[id] ?? title,
+  }));
+
   const author = {
     "@type": "Person",
     "@id": `${site.url}/#person`,
@@ -96,70 +100,78 @@ export default async function ArticlePage({ params }: Props) {
       />
       {/* Only in draft mode, so public pages ship no preview code. */}
       {isDraft && <RefreshRouteOnSave />}
-      <main>
+      <main className="in frame">
         <article>
-          <header className="wrap pt-11 desk:pt-[78px]">
-            <Link
-              href="/blog"
-              className="inline-flex min-h-11 items-center font-semibold underline underline-offset-[6px]"
-            >
+          <header className="relative border-b border-line px-(--pad) pt-[30px] pb-7 desk:pt-[76px] desk:pb-11">
+            <Link href="/blog" className="under underline-offset-[5px]!">
               {inSeries ? `${series?.name}, part ${at + 1} of ${parts.length}` : "All articles"}
             </Link>
-            <h1 className="mt-3.5 max-w-[15.5em] text-[clamp(38px,5vw,74px)] leading-[1.04] font-semibold tracking-[-0.045em] text-balance">
+            <h1 className="mt-2 max-w-[1080px] text-[40px]! leading-[1.06]! tracking-[-0.05em]! text-balance desk:text-[clamp(48px,4.73vw,68px)]! desk:leading-[1.02]! desk:tracking-[-0.055em]!">
               {post.title}
             </h1>
-            <div className="mt-[30px] flex items-center gap-3.5">
-              <span className="flex size-12 flex-none items-center justify-center rounded-full bg-fill text-onfill">
-                <Mark />
+            <div className="mt-[22px] flex items-center gap-3.5 desk:mt-[30px]">
+              <span className="flex size-[54px] items-center justify-center rounded-lg border border-ink">
+                <svg
+                  width="26"
+                  height="26"
+                  viewBox="0 0 120 120"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path transform="translate(15.71 0)" d={LETTER} />
+                  <path d="M16.63 120L32.63 104H103.37L87.37 120Z" />
+                </svg>
               </span>
               <p className="leading-[1.35]">
                 <span className="block font-semibold">{site.name}</span>
-                <span className="text-base text-sub">
+                <span className="text-base leading-[1.35] text-sub">
                   {postDate(post)}, {minutes(post)} min read
                 </span>
               </p>
             </div>
+            <Marks at={[0, 100]} />
           </header>
-          <div className="wrap pt-[54px]">
-            <svg
-              data-stage="turn"
-              viewBox={wideBox}
-              role="img"
-              aria-label={cover.label}
-              className="block h-auto w-full overflow-visible"
-            >
-              {cover.tubes.map((tube) => (
-                <Tube key={tube.d} {...tube} viewBox={wideBox} />
+          {codes && (
+            <div className="codes" aria-hidden="true">
+              {codes.map((code, i) => (
+                <span key={code} data-on={code === "404"} style={{ "--i": i } as object}>
+                  <b className="font-medium">{code}</b>
+                </span>
               ))}
-            </svg>
-          </div>
-          <Reader headings={extractHeadings(post.content)}>
+            </div>
+          )}
+          <Reader headings={headings}>
             <MDXContent source={post.content} />
           </Reader>
         </article>
 
-        <section className="wrap pt-20 desk:pt-[130px]" aria-label="More to read">
+        <section aria-label="More to read">
           {inSeries && (
             <>
-              <h2 className="h2">Keep going</h2>
-              <div className="mt-[34px] grid grid-cols-[repeat(auto-fit,minmax(min(400px,100%),1fr))] gap-6">
+              <div className="hd pb-[22px]! desk:pt-16! desk:pb-[30px]!">
+                <h2>Keep going</h2>
+                <Marks />
+              </div>
+              <div className="row">
                 {nearby.map(
                   ([label, part]) =>
                     part && (
                       <Link
                         key={label}
-                        className="gl reveal block rounded-[40px] p-3.5"
+                        className="fill w2 flex flex-col justify-between gap-5 border-line px-(--pad) py-[26px] max-desk:not-first:border-t desk:gap-7 desk:py-[34px] desk:not-first:border-l"
                         href={`/blog/${part.slug}`}
                       >
-                        <Cover slug={part.slug} className="aspect-16/8 rounded-[26px]" />
-                        <span className="block px-4 pt-5 pb-3.5">
-                          <span className="block text-base text-sub">
+                        <Drawing slug={part.slug} className="w-60 desk:h-[141px] desk:w-[264px]" />
+                        <span>
+                          <span className="sub block text-base">
                             {label}, part {parts.indexOf(part) + 1} of {parts.length}
                           </span>
-                          <span className="linked mt-1.5 block text-2xl leading-tight font-semibold tracking-[-0.025em] text-balance">
+                          <span className="mt-1.5 block text-[23px] leading-[1.2] font-semibold tracking-[-0.03em] text-balance desk:text-[26px] desk:leading-[1.2]">
                             {part.title}
                           </span>
-                          <span className="mt-2.5 block text-base">{minutes(part)} min read</span>
+                          <span className="sub mt-2.5 block text-base">
+                            {minutes(part)} min read
+                          </span>
                         </span>
                       </Link>
                     )
@@ -167,15 +179,15 @@ export default async function ArticlePage({ params }: Props) {
               </div>
             </>
           )}
-          <div className="gl reveal mt-10 flex flex-wrap items-center gap-x-10 gap-y-5 rounded-[40px] px-[22px] py-6 desk:px-9 desk:py-8">
-            <p className="flex-[1_1_340px] text-xl text-pretty">
+          <div className="flex flex-wrap items-center justify-between gap-[18px] px-(--pad) py-7 desk:py-[34px]">
+            <p className="text-xl leading-[1.55] text-pretty">
               Spotted a mistake, or do it differently? I’d like to hear about it.
             </p>
-            <div className="flex flex-wrap gap-2">
-              <Link className="btn dark" href="/#contact">
+            <div className="flex flex-wrap gap-2.5">
+              <Link className="bt px-5" href="/#contact">
                 Write to me
               </Link>
-              <Link className="btn ghost" href="/blog">
+              <Link className="bt o px-5" href="/blog">
                 All articles
               </Link>
             </div>

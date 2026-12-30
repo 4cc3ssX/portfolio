@@ -1,9 +1,51 @@
 [
-  { "company": "Wholix", "url": "https://www.wholix.ai/", "position": "Senior Software Engineer", "start": "2026-06", "end": null },
-  { "company": "NaviBite", "url": "https://www.navibite.app/", "position": "Head of Product", "start": "2026-03", "end": null },
-  { "company": "Raven", "url": "https://heyraven.io/", "position": "Software Engineer", "start": "2024-07", "end": "2026-06" },
-  { "company": "ThitsaWorks", "url": "https://www.thitsaworks.com/", "position": "Software Developer", "start": "2022-08", "end": "2024-07" },
-  { "company": "Applippli", "url": "https://applippli.co.jp/", "position": "Senior Mobile Software Engineer (R&D)", "start": "2022-07", "end": "2022-08" },
-  { "company": "Modus Operandi", "url": "https://mo.com.mm/", "position": "Frontend Developer", "start": "2022-01", "end": "2022-06" },
-  { "company": "Soft Intelligence", "url": null, "position": "React Developer", "start": "2021-04", "end": "2021-12" }
+  {
+    "company": "Wholix",
+    "url": "https://www.wholix.ai/",
+    "position": "Senior Software Engineer",
+    "start": "2026-06",
+    "end": null
+  },
+  {
+    "company": "NaviBite",
+    "url": "https://www.navibite.app/",
+    "position": "Head of Product",
+    "start": "2026-03",
+    "end": null
+  },
+  {
+    "company": "Raven",
+    "url": "https://heyraven.io/",
+    "position": "Software Engineer",
+    "start": "2024-07",
+    "end": "2026-06"
+  },
+  {
+    "company": "ThitsaWorks",
+    "url": "https://www.thitsaworks.com/",
+    "position": "Software Developer",
+    "start": "2022-08",
+    "end": "2024-07"
+  },
+  {
+    "company": "Applippli",
+    "url": "https://applippli.co.jp/",
+    "position": "Senior Mobile Engineer (R&D)",
+    "start": "2022-07",
+    "end": "2022-08"
+  },
+  {
+    "company": "Modus Operandi",
+    "url": "https://mo.com.mm/",
+    "position": "Frontend Developer",
+    "start": "2022-01",
+    "end": "2022-06"
+  },
+  {
+    "company": "Soft Intelligence",
+    "url": null,
+    "position": "React Developer",
+    "start": "2021-04",
+    "end": "2021-12"
+  }
 ]

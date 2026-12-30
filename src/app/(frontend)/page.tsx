@@ -8,7 +8,6 @@ import { Skills } from "@/components/home/skills";
 import { Wholix } from "@/components/home/wholix";
 import { Writing } from "@/components/home/writing";
 import { JsonLd } from "@/components/json-ld";
-import { BigFooter } from "@/components/site-footer";
 import jobs from "@/content/experience.json";
 import site from "@/content/site.json";
 import skills from "@/content/skills.json";
@@ -56,16 +55,17 @@ export default function Home() {
     <>
       <JsonLd data={{ "@graph": [person, website] }} />
       <main>
-        <Hero />
-        <About />
-        <Experience />
-        <Wholix />
-        <Skills />
-        <Projects />
-        <Writing />
+        <div className="in frame">
+          <Hero />
+          <About />
+          <Experience />
+          <Wholix />
+          <Skills />
+          <Projects />
+          <Writing />
+        </div>
         <Contact />
       </main>
-      <BigFooter />
     </>
   );
 }
