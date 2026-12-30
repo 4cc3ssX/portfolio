@@ -9,6 +9,8 @@ const nextConfig = {
     removeConsole: process.env.NODE_ENV === "production" ? { exclude: ["error"] } : false,
   },
   poweredByHeader: false,
+  // Turns on src/app/global-not-found.tsx.
+  experimental: { globalNotFound: true },
   async redirects() {
     return [{ source: "/projects", destination: "/#projects", permanent: true }];
   },

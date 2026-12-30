@@ -8,9 +8,10 @@ import { Highlights } from "@/components/highlights";
 import { SiteHeader } from "@/components/site-header";
 import { Stage } from "@/components/stage";
 import site from "@/content/site.json";
+import { applyTheme } from "@/lib/theme";
 
 /** Runs in <head>, so the first paint already has the right colours. */
-const THEME_SCRIPT = `(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()`;
+const THEME_SCRIPT = `(${applyTheme})()`;
 
 const onest = Onest({ subsets: ["latin"], variable: "--font-onest" });
 const jetbrains = JetBrains_Mono({

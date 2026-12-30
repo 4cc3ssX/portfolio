@@ -38,7 +38,7 @@ export function SiteHeader() {
           <Link
             className="nl"
             href={home ? "/#writing" : "/blog"}
-            aria-current={home ? undefined : "page"}
+            aria-current={path.startsWith("/blog") ? "page" : undefined}
             onClick={close}
           >
             Writing
@@ -59,11 +59,9 @@ export function SiteHeader() {
             Contact
           </Link>
         </div>
-        {path.startsWith("/blog/") && (
-          <span aria-hidden="true" className="prog">
-            <span />
-          </span>
-        )}
+        <span aria-hidden="true" className="prog">
+          <span />
+        </span>
       </header>
     </div>
   );
