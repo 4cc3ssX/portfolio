@@ -69,7 +69,7 @@ const components: MDXComponents = {
     );
   },
   table: ({ children }) => (
-    <div className="table">
+    <div className="grid-table">
       <table>{children}</table>
     </div>
   ),

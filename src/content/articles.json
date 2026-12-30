@@ -103,7 +103,8 @@
     "contents": {
       "what-even-is-rest": "What REST is",
       "rule-1-think-in-nouns-not-verbs": "Nouns, not verbs",
-      "rule-2-use-http-methods-like-a-grown-up": "HTTP methods"
+      "rule-2-use-http-methods-like-a-grown-up": "HTTP methods",
+      "pro-tips": "Pro tips"
     }
   },
   "dont-be-weird-with-urls-restful-routing-that-makes-sense": {

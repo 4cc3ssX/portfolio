@@ -14,7 +14,8 @@ const TAKEN = [
 
 const format = (date: Date, options: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat("en-GB", options).format(date);
-const long = (date: Date) => format(date, { weekday: "long", day: "numeric", month: "long" });
+/** Starts with what the button shows, so asking for it by voice works. */
+const label = (date: Date) => format(date, { weekday: "short", day: "numeric", month: "long" });
 
 function nextWeekdays() {
   const days: Date[] = [];
@@ -37,7 +38,7 @@ export function BookingDemo() {
   // eslint-disable-next-line react-hooks/set-state-in-effect -- only the browser knows
   useEffect(() => setDays(nextWeekdays()), []);
 
-  const picked = days && slot !== undefined ? `${long(days[day])} at ${TIMES[slot]}` : null;
+  const picked = days && slot !== undefined ? `${label(days[day])} at ${TIMES[slot]}` : null;
   const status = !picked
     ? "Crossed-out times are already taken."
     : booked
@@ -58,7 +59,7 @@ export function BookingDemo() {
             className="pick min-h-[74px]"
             disabled={!days}
             aria-pressed={day === i}
-            aria-label={days && long(days[i])}
+            aria-label={days && label(days[i])}
             onClick={() => {
               setDay(i);
               setSlot(undefined);
@@ -67,7 +68,7 @@ export function BookingDemo() {
           >
             <span className="block text-[15px]">
               {days ? format(days[i], { weekday: "short" }) : "\u00a0"}
-            </span>
+            </span>{" "}
             <span className="block text-[21px] font-semibold">
               {days ? days[i].getDate() : "\u00a0"}
             </span>

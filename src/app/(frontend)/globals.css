@@ -1093,35 +1093,26 @@
     font: 400 0.84em var(--font-mono);
   }
   /* A long word in a cell scrolls the table, not the page. */
-  .table {
+  .grid-table {
     overflow-x: auto;
     font-size: 17px;
     line-height: 1.45;
   }
-  .table table {
+  .grid-table table {
     width: 100%;
     text-align: left;
   }
-  .table :is(th, td) {
+  .grid-table :is(th, td) {
     padding: 12px 12px 12px 0;
     vertical-align: top;
     border-bottom: 1px solid var(--line);
   }
-  .table th {
+  .grid-table th {
     font-weight: 600;
     border-bottom-color: var(--ink);
   }
-  .table td:first-child {
+  .grid-table td:first-child {
     font: 500 16px/1.5 var(--font-mono);
-  }
-  .table table:has(th:nth-child(3)) {
-    table-layout: fixed;
-    th:first-child {
-      width: 16%;
-    }
-    th:nth-child(2) {
-      width: 34%;
-    }
   }
   /* The highlighter can only say bold, and the design wants semibold. */
   .code span[style*="bold"] {
@@ -1211,7 +1202,7 @@
       z-index: 9;
     }
     /* Three columns are too many here: the first stays beside the others. */
-    .table:has(th:nth-child(3)) {
+    .grid-table:has(th:nth-child(3)) {
       :is(table, tbody) {
         display: block;
       }
@@ -1350,13 +1341,13 @@
       height: 112px;
       font-size: 26px;
     }
-    .table:has(th:nth-child(3)) table {
+    .grid-table:has(th:nth-child(3)) table {
       table-layout: fixed;
     }
-    .table th:first-child:not(:nth-last-child(2)) {
-      width: 15%;
+    .grid-table th:first-child:not(:nth-last-child(2)) {
+      width: 16.1%;
     }
-    .table th:nth-child(2):not(:last-child) {
+    .grid-table th:nth-child(2):not(:last-child) {
       width: 34%;
     }
     .body {
